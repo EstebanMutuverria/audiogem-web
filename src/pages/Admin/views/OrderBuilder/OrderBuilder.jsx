@@ -56,14 +56,15 @@ const OrderBuilder = () => {
         (product) => product.id === selectedProductId
     );
 
-    // Filtra productos por nombre o categoría según la búsqueda del usuario.
+    // Filtra productos activos (state: true) por nombre o categoría.
     const filteredProducts = useMemo(() => {
         const term = query.trim().toLowerCase();
         if (!term) return [];
         return ALL_PRODUCTS.filter(
             (product) =>
-                product.name.toLowerCase().includes(term) ||
-                (product.category || '').toLowerCase().includes(term)
+                product.state === true &&
+                (product.name.toLowerCase().includes(term) ||
+                    (product.category || '').toLowerCase().includes(term))
         );
     }, [query]);
 

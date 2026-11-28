@@ -1054,11 +1054,11 @@ export const ALL_PRODUCTS = ([
         isFeatured: true
     },
     {
-        name: 'Rackera 2 drivers, 2 medios y 2 tweeters',
+        name: 'Rackera 2 drivers jahro, 2 medios de 8" jahro y 2 tweeters Blauiline',
         category: CATEGORY_NAMES.RACKERAS,
         brand: null,
         image: rackera_curva_completa_estereo,
-        description: 'Rackera 2 drivers jahro, 2 medios jahro y 2 tweeters Jahro',
+        description: 'Rackera 2 drivers jahro N25, 2 medios de 8" jahro y 2 tweeters Blauline piezo',
         badge: BADGE_NAMES.BARGAIN,
         price: '$146.000',
         base_price: '$90.000',

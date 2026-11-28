@@ -40,12 +40,13 @@ const BudgetBuilder = () => {
 
     const selectedProduct = ALL_PRODUCTS.find((product) => product.id === selectedProductId);
 
-    // Filtra productos por nombre o descripción según la búsqueda del usuario.
-    // Sin texto, devuelve el catálogo completo (la lista es scrolleable).
+    // Filtra productos activos (state: true) por nombre o descripción.
+    // Sin texto, devuelve el catálogo activo completo (la lista es scrolleable).
     const filteredProducts = useMemo(() => {
+        const activeProducts = ALL_PRODUCTS.filter((product) => product.state === true);
         const term = query.trim().toLowerCase();
-        if (!term) return ALL_PRODUCTS;
-        return ALL_PRODUCTS.filter(
+        if (!term) return activeProducts;
+        return activeProducts.filter(
             (product) =>
                 product.name.toLowerCase().includes(term) ||
                 (product.description || '').toLowerCase().includes(term)
