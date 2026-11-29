@@ -10,8 +10,14 @@ import { useAdmin } from '../../context/AdminContext';
 import AdminLoginModal from '../layout/AdminLoginModal';
 
 const AdminRoute = ({ children }) => {
-    const { isAdmin } = useAdmin();
+    const { isAdmin, isSessionChecking } = useAdmin();
     const [dismissed, setDismissed] = useState(false);
+
+    // Esperar la verificación de la sesión evita mostrar el modal o el
+    // contenido protegido antes de saber si la clave actual sigue vigente.
+    if (isSessionChecking) {
+        return null;
+    }
 
     if (isAdmin) {
         return children;

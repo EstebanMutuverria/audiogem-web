@@ -14,6 +14,7 @@ const AdminLoginModal = ({ isOpen, onClose }) => {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [isShaking, setIsShaking] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const inputRef = useRef(null);
 
     // Enfocar el input al abrir
@@ -22,6 +23,7 @@ const AdminLoginModal = ({ isOpen, onClose }) => {
             setPassword('');
             setError('');
             setShowPassword(false);
+            setIsSubmitting(false);
             setTimeout(() => inputRef.current?.focus(), 100);
         }
     }, [isOpen]);
@@ -35,17 +37,30 @@ const AdminLoginModal = ({ isOpen, onClose }) => {
         return () => document.removeEventListener('keydown', handleKeyDown);
     }, [isOpen, onClose]);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        const success = login(password);
-        if (success) {
-            onClose();
-        } else {
-            setError('Contraseña incorrecta. Intentá nuevamente.');
+        if (isSubmitting) return;
+
+        setIsSubmitting(true);
+        try {
+            const result = await login(password);
+
+            if (result === 'ok') {
+                onClose();
+                return;
+            }
+
+            setError(
+                result === 'error'
+                    ? 'No se pudo validar la sesión. Intentá nuevamente.'
+                    : 'Contraseña incorrecta. Intentá nuevamente.'
+            );
             setIsShaking(true);
             setTimeout(() => setIsShaking(false), 500);
             setPassword('');
             inputRef.current?.focus();
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -127,9 +142,9 @@ const AdminLoginModal = ({ isOpen, onClose }) => {
                     <button
                         type="submit"
                         className="admin-modal__submit"
-                        disabled={!password}
+                        disabled={!password || isSubmitting}
                     >
-                        Validar Acceso
+                        {isSubmitting ? 'Validando…' : 'Validar Acceso'}
                     </button>
                 </form>
 

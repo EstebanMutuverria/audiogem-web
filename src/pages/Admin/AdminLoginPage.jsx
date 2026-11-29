@@ -11,16 +11,16 @@ import { useAdmin } from '../../context/AdminContext';
 import AdminLoginModal from '../../components/layout/AdminLoginModal';
 
 const AdminLoginPage = () => {
-    const { isAdmin } = useAdmin();
+    const { isAdmin, isSessionChecking } = useAdmin();
     const navigate = useNavigate();
     const [showModal, setShowModal] = useState(true);
 
     // Si ya está autenticado, redirigir al panel
     useEffect(() => {
-        if (isAdmin) {
+        if (!isSessionChecking && isAdmin) {
             navigate('/admin/presupuestos', { replace: true });
         }
-    }, [isAdmin, navigate]);
+    }, [isAdmin, isSessionChecking, navigate]);
 
     // Manejar cierre del modal (si cancela, volver al home)
     const handleClose = () => {
@@ -30,6 +30,12 @@ const AdminLoginPage = () => {
 
     // Al loguearse exitosamente, el modal se cierra solo (ver AdminLoginModal)
     // y el useEffect de arriba redirige a /admin/presupuestos
+
+    // Mientras se verifica la sesión, o si hay que redirigir al panel,
+    // no mostramos el modal para evitar un parpadeo de login.
+    if (isSessionChecking || isAdmin) {
+        return null;
+    }
 
     return (
         <div className="admin-login-page">

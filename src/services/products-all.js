@@ -171,8 +171,76 @@ import woofer_de_10_blauline_bw_1025 from '../assets/products_section_pictures/w
 import adaptador_de_impedancia_pipeman from '../assets/products_section_pictures/adaptador-imp-pipemans.jpeg'
 import super_tweeter_bala_fiamon from '../assets/products_section_pictures/super-tweeter-bala-fiamon.jpeg'
 import parlantes_6x9_crownmustang from '../assets/products_section_pictures/parlantes-6x9-crownmustang.jpeg'
+import parlantes_6x9_pervoi_ctc6930 from '../assets/products_section_pictures/parlantes-6x9-pervoi-ctc6930.jpeg'
+import kit_de_cables_pervoi_6_ga_ctc_66a from '../assets/products_section_pictures/kit-de-cables-pervoi-6-ga-ctc-66a.jpeg'
+import kit_de_cables_pervoi_4_ga_ctc_72a from '../assets/products_section_pictures/kit-de-cables-pervoi-ctc-72a.jpeg'
+import parlates_6_pulgadas_pervoi_ctc607 from '../assets/products_section_pictures/parlantes-6-pulgadas-pervoi-ctc607.jpeg'
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Parlantes de 6.5" Pervoi (el par)',
+        category: CATEGORY_NAMES.PARLANTES,
+        brand: BRAND_NAMES.PERVOI,
+        image: parlates_6_pulgadas_pervoi_ctc607,
+        description: 'Parlante de 6.5" Pervoi',
+        badge: BADGE_NAMES.NEW,
+        price: '$22.000',
+        base_price: '$13.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'kit de cables Pervoi de 4GA CTC-72A',
+        category: CATEGORY_NAMES.ACCESORIOS,
+        brand: BRAND_NAMES.PERVOI,
+        image: kit_de_cables_pervoi_4_ga_ctc_72a,
+        description: 'kit de cables Pervoi de 4 GA CTC-72A',
+        badge: BADGE_NAMES.NEW,
+        price: '$39.000',
+        base_price: '$20.500',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'kit de cables Pervoi de 6GA CTC-66A',
+        category: CATEGORY_NAMES.ACCESORIOS,
+        brand: BRAND_NAMES.PERVOI,
+        image: kit_de_cables_pervoi_6_ga_ctc_66a,
+        description: 'kit de cables Pervoi de 6 GA CTC-66A',
+        badge: BADGE_NAMES.NEW,
+        price: '$27.000',
+        base_price: '$13.600',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Parlantes 6x9 Pervoi CTC-6930 (el par)',
+        category: CATEGORY_NAMES.PARLANTES,
+        brand: BRAND_NAMES.PERVOI,
+        image: parlantes_6x9_pervoi_ctc6930,
+        description: 'Parlantes 6x9 Pervoi CTC-6930 80W RMS',
+        badge: BADGE_NAMES.NEW,
+        price: '$42.000',
+        base_price: '$27.200',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Parlantes 6x9 Crown Mustang (el par)',
         category: CATEGORY_NAMES.PARLANTES,
@@ -1054,7 +1122,7 @@ export const ALL_PRODUCTS = ([
         isFeatured: true
     },
     {
-        name: 'Rackera 2 drivers jahro, 2 medios de 8" jahro y 2 tweeters Blauiline',
+        name: 'Rackera 2 drivers jahro, 2 medios de 8" jahro y 2 tweeters Blauline',
         category: CATEGORY_NAMES.RACKERAS,
         brand: null,
         image: rackera_curva_completa_estereo,
