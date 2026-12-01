@@ -148,7 +148,6 @@ import rackera_2_driver_2_supertweeter_piezo_bomber from '../assets/products_sec
 import rackera_2_medios_de_8_jahro_2_tweeter_piezo from '../assets/products_section_pictures/rackera-2-medios-de-8-jahro-2-tweeter-piezo.jpeg';
 import rackera_2_medios_pervoi_ctc6566a_2_drivers from '../assets/products_section_pictures/rackera-2-medios-pervoi-ctc6566a-2-drivers.jpeg';
 import rackera_2_medios_pervoi_ctc6566a_2_tweeter_piezo from '../assets/products_section_pictures/rackera-2-medios-pervoi-ctc6566a-2-tweeter-piezo.jpeg';
-import rackera_6_drivers from '../assets/products_section_pictures/rackera-6-drivers.jpeg';
 import driver_blauline_bd_50 from '../assets/products_section_pictures/driver-blauline-bd-50.jpeg';
 import parlantes_4_pulgadas_fony from '../assets/products_section_pictures/parlantes-4-pulgadas-fony.jpeg';
 import parlantes_5_pulgadas_atbha from '../assets/products_section_pictures/parlantes-5-pulgadas-atbha.jpeg';
@@ -175,8 +174,43 @@ import parlantes_6x9_pervoi_ctc6930 from '../assets/products_section_pictures/pa
 import kit_de_cables_pervoi_6_ga_ctc_66a from '../assets/products_section_pictures/kit-de-cables-pervoi-6-ga-ctc-66a.jpeg'
 import kit_de_cables_pervoi_4_ga_ctc_72a from '../assets/products_section_pictures/kit-de-cables-pervoi-ctc-72a.jpeg'
 import parlates_6_pulgadas_pervoi_ctc607 from '../assets/products_section_pictures/parlantes-6-pulgadas-pervoi-ctc607.jpeg'
+import rackera_2_6x9_ctc_6930_2_drivers from '../assets/products_section_pictures/rackera-2-6x9-ctc6930-2-drivers.jpeg'
+import rackera_2_6x9_ctc6930_2_tweeter_piezo from '../assets/products_section_pictures/rackera-2-6x9-ctc6930-2-tweeter-piezo.jpeg'
+
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Rackera 2 6x9 Pervoi CTC-6930 y 2 Tweeters Blauline',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_2_6x9_ctc6930_2_tweeter_piezo,
+        description: 'Rackera 2 6x9 Pervoi CTC-6930 80W RMS y 2 Tweeters Blauline piezo',
+        badge: BADGE_NAMES.NEW,
+        price: '$87.000',
+        base_price: '$57.000',
+        state: true,
+        weight: 4,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Rackera 2 6x9 Pervoi CTC-6930 y 2 drivers Jahro N25',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_2_6x9_ctc_6930_2_drivers,
+        description: 'Rackera 2 6x9 Pervoi CTC-6930 80W RMS y 2 drivers Jahro N25 30W RMS',
+        badge: BADGE_NAMES.NEW,
+        price: '$112.000',
+        base_price: '$72.000',
+        state: true,
+        weight: 5,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Parlantes de 6.5" Pervoi (el par)',
         category: CATEGORY_NAMES.PARLANTES,
@@ -610,28 +644,12 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Rackera 6 drivers Jahro N25',
-        category: CATEGORY_NAMES.RACKERAS,
-        brand: BRAND_NAMES.JAHRO,
-        image: rackera_6_drivers,
-        description: '6 drivers Jahro N25 30W RMS',
-        badge: null,
-        price: '$139.000',
-        base_price: '$84.000',
-        state: true,
-        weight: null,
-        height: null,
-        width: null,
-        depth: null,
-        isFeatured: false
-    },
-    {
         name: 'Rackera 2 medios de 6.5" Pervoi CTC6566A y 2 tweeter Blauline',
         category: CATEGORY_NAMES.RACKERAS,
         brand: BRAND_NAMES.PERVOI,
         image: rackera_2_medios_pervoi_ctc6566a_2_tweeter_piezo,
         description: '2 medios de 6.5" 80W RMS Pervoi CTC6566A y 2 tweeter Blauline 150W MAX',
-        badge: null,
+        badge: BADGE_NAMES.OUT_OF_STOCK,
         price: '$83.000',
         base_price: '$56.400',
         state: true,
@@ -647,7 +665,7 @@ export const ALL_PRODUCTS = ([
         brand: BRAND_NAMES.PERVOI,
         image: rackera_2_medios_pervoi_ctc6566a_2_drivers,
         description: '2 medios de 6.5" 80W RMS Pervoi CTC6566A 2 drivers Jahro N25 30W RMS',
-        badge: null,
+        badge: BADGE_NAMES.OUT_OF_STOCK,
         price: '$107.000',
         base_price: '$70.400',
         state: true,
