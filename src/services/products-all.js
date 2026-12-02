@@ -176,9 +176,25 @@ import kit_de_cables_pervoi_4_ga_ctc_72a from '../assets/products_section_pictur
 import parlates_6_pulgadas_pervoi_ctc607 from '../assets/products_section_pictures/parlantes-6-pulgadas-pervoi-ctc607.jpeg'
 import rackera_2_6x9_ctc_6930_2_drivers from '../assets/products_section_pictures/rackera-2-6x9-ctc6930-2-drivers.jpeg'
 import rackera_2_6x9_ctc6930_2_tweeter_piezo from '../assets/products_section_pictures/rackera-2-6x9-ctc6930-2-tweeter-piezo.jpeg'
-
+import cable_rca_audiopipe from '../assets/products_section_pictures/cable-rca-audiopipe.jpeg'
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Cable RCA Audiopipe 6.1M',
+        category: CATEGORY_NAMES.ACCESORIOS,
+        brand: BRAND_NAMES.AUDIOPIPE,
+        image: cable_rca_audiopipe,
+        description: 'Cable RCA Audiopipe de 6 Metros de largo libre de oxigeno',
+        badge: null,
+        price: '$15.000',
+        base_price: '$9.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Rackera 2 6x9 Pervoi CTC-6930 y 2 Tweeters Blauline',
         category: CATEGORY_NAMES.RACKERAS,
@@ -777,7 +793,7 @@ export const ALL_PRODUCTS = ([
         brand: BRAND_NAMES.PERVOI,
         image: medio_de_6_bala_pervoi_ctc6566a,
         description: 'Medios de 6.5" pervoi punta bala CTC-6566A 80W RMS',
-        badge: BADGE_NAMES.NEW,
+        badge: BADGE_NAMES.OUT_OF_STOCK,
         price: '$40.000',
         base_price: '$28.400',
         state: true,
