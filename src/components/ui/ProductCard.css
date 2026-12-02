@@ -48,10 +48,11 @@
 
 /* Image area */
 .product-card__image {
+    position: relative;
     width: 100%;
     aspect-ratio: 4 / 3;
     flex-shrink: 0;
-    background-color: var(--color-bg-card);
+    background-color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -59,10 +60,53 @@
     overflow: hidden;
 }
 
+/* Botón de zoom sobre la imagen */
+.product-card__zoom-btn {
+    position: absolute;
+    top: var(--spacing-3);
+    right: var(--spacing-3);
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 14, 20, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-full);
+    color: var(--color-white);
+    font-size: 15px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transition:
+        opacity var(--transition-base),
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.product-card:hover .product-card__zoom-btn,
+.product-card__zoom-btn:focus-visible {
+    opacity: 1;
+}
+
+.product-card__zoom-btn:hover {
+    background: rgba(72, 149, 239, 0.75);
+    transform: scale(1.08);
+}
+
+/* Sin hover (touch): visible siempre */
+@media (hover: none) {
+    .product-card__zoom-btn {
+        opacity: 1;
+    }
+}
+
 .product-card__image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform var(--transition-slow);
 }
 

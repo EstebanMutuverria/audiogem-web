@@ -5,9 +5,10 @@
  */
 
 import { useState } from 'react';
-import { FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiEye, FiEyeOff, FiMaximize2 } from 'react-icons/fi';
 import './ProductCard.css';
 import StarBorder from '../animations/StarBorder';
+import ProductImageLightbox from './ProductImageLightbox';
 import { useAdmin } from '../../context/AdminContext';
 import { useCart } from '../../context/CartContext';
 
@@ -34,6 +35,7 @@ const ProductCard = ({ product }) => {
     const { name, category, brand, image, description, badge, price, base_price, weight, height, width, depth } = product;
     const icon = CATEGORY_ICONS[category] ?? FALLBACK_CATEGORY_ICON;
     const [isBasePriceVisible, setIsBasePriceVisible] = useState(false);
+    const [isImageOpen, setIsImageOpen] = useState(false);
     const { isAdmin } = useAdmin();
     const { addToCart } = useCart();
 
@@ -62,7 +64,18 @@ const ProductCard = ({ product }) => {
                 isNotCajones &&
                 <div className="product-card__image">
                     {image ? (
-                        <img src={image} alt={name} loading="lazy" width={800} height={600} />
+                        <>
+                            <img src={image} alt={name} loading="lazy" width={800} height={600} />
+                            <button
+                                type="button"
+                                className="product-card__zoom-btn"
+                                onClick={() => setIsImageOpen(true)}
+                                aria-label={`Ampliar imagen de ${name}`}
+                                title="Ver imagen en grande"
+                            >
+                                <FiMaximize2 aria-hidden="true" />
+                            </button>
+                        </>
                     ) : (
                         <span className="product-card__image-placeholder" aria-hidden="true">
                             {icon}
@@ -138,6 +151,14 @@ const ProductCard = ({ product }) => {
                     }
                 </div>
             </div>
+
+            {/* Vista ampliada de la imagen */}
+            <ProductImageLightbox
+                src={image}
+                alt={name}
+                isOpen={isImageOpen}
+                onClose={() => setIsImageOpen(false)}
+            />
         </article>
     );
 };
