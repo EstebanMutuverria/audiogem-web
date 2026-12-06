@@ -833,7 +833,7 @@ export const ALL_PRODUCTS = ([
         brand: BRAND_NAMES.BOMBER,
         image: rackera_2_driver_2_supertweeter_piezo_bomber,
         description: '2 drivers Jahro N25 30W RMS y 2 super tweeter Bomber Detoner 150W Piezo',
-        badge: BADGE_NAMES.NEW,
+        badge: BADGE_NAMES.OUT_OF_STOCK,
         price: '$97.000',
         base_price: '$62.000',
         state: true,
