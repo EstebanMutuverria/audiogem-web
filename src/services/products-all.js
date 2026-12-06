@@ -179,8 +179,94 @@ import rackera_2_6x9_ctc6930_2_tweeter_piezo from '../assets/products_section_pi
 import cable_rca_audiopipe from '../assets/products_section_pictures/cable-rca-audiopipe.jpeg'
 import rackera_2_medios_bajos_pervoi_bala_2_n25 from '../assets/products_section_pictures/rackera-2-medios-bajos-pervoi-bala-2-n25.jpeg'
 import rackera_2_medios_de_6_pervoi_bala_eco_2_n25_2_tweeters_piezo from '../assets/products_section_pictures/rackera-2-medios-de-6-pervoi-bala-eco-2-n25-2-tweeters-piezo.jpeg'
+import adaptador_de_impedancia_audiopipe_4_salidas from '../assets/products_section_pictures/adaptador-de-impedancia-audiopipe-4-salidas.jpeg'
+import medio_de_6_audiopipe_apmb_620pm from '../assets/products_section_pictures/medio-de-6-audiopipe-apmb-620pm.jpeg'
+import medio_de_8_bala_infinity_tech_250_rms from '../assets/products_section_pictures/medio-de-8-bala-infinity-tech-250-rms.jpeg'
+import procesador_digital_taramps_pro_245 from '../assets/products_section_pictures/procesador-digital-taramps-pro-245.jpeg'
+import rackera_2_parlantes_pervoi_de_6_2_drivers from '../assets/products_section_pictures/rackera-2-parlantes-pervoi-de-6-2-drivers.jpeg'
+
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Rackera 2 parlantes de 6.5" pervoi y 2 Drivers jahro N25',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_2_parlantes_pervoi_de_6_2_drivers,
+        description: 'Rackera 2 parlantes de 6.5" pervoi 100W MAX y 2 Drivers jahro N25 30W RMS',
+        badge: BADGE_NAMES.BUDGET_FRIENDLY,
+        price: '$92.000',
+        base_price: '$50.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Procesador Digital Taramps 2.45 pro',
+        category: CATEGORY_NAMES.ACCESORIOS,
+        brand: BRAND_NAMES.TARAMPS,
+        image: procesador_digital_taramps_pro_245,
+        description: 'Procesador Digital de audio Taramps 2.45 pro DSP',
+        badge: BADGE_NAMES.NEW,
+        price: '$98.000',
+        base_price: '$70.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Medio de 8" infinity Tech IN-836 250W RMS (el par)',
+        category: CATEGORY_NAMES.COMPONENTES,
+        brand: BRAND_NAMES.INFINITY_TECH,
+        image: medio_de_8_bala_infinity_tech_250_rms,
+        description: 'Medio de 8" infinity Tech IN-836 250W RMS punta bala',
+        badge: BADGE_NAMES.NEW,
+        price: '$168.000',
+        base_price: '$117.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Medio AudioPipe de 6" APMB-620PM 250W MAX',
+        category: CATEGORY_NAMES.COMPONENTES,
+        brand: BRAND_NAMES.AUDIOPIPE,
+        image: medio_de_6_audiopipe_apmb_620pm,
+        description: 'Medio AudioPipe de 6" APMB-620PM 250W MAX - 125W RMS',
+        badge: BADGE_NAMES.NEW,
+        price: '$53.200',
+        base_price: '$38.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Adaptador de impedancia AudioPipe de 4 salidas RCA',
+        category: CATEGORY_NAMES.ACCESORIOS,
+        brand: BRAND_NAMES.AUDIOPIPE,
+        image: adaptador_de_impedancia_audiopipe_4_salidas,
+        description: 'Adaptador de impedancia AudioPipe de 4 salidas RCA',
+        badge: BADGE_NAMES.NEW,
+        price: '$30.000',
+        base_price: '$21.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Rackera 2 Medios de 6.5" pervoi punta bala, 2 Drivers jahro N25 y 2 Tweeters Blauline',
         category: CATEGORY_NAMES.RACKERAS,
