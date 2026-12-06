@@ -188,11 +188,11 @@ import rackera_2_parlantes_pervoi_de_6_2_drivers from '../assets/products_sectio
 
 export const ALL_PRODUCTS = ([
     {
-        name: 'Rackera 2 parlantes de 6.5" pervoi y 2 Drivers jahro N25',
+        name: 'Rackera 2 parlantes de 6.5" pervoi CTC-607 y 2 Drivers jahro N25',
         category: CATEGORY_NAMES.RACKERAS,
         brand: null,
         image: rackera_2_parlantes_pervoi_de_6_2_drivers,
-        description: 'Rackera 2 parlantes de 6.5" pervoi 100W MAX y 2 Drivers jahro N25 30W RMS',
+        description: 'Rackera 2 parlantes de 6.5" CTC-607 pervoi 100W MAX y 2 Drivers jahro N25 30W RMS',
         badge: BADGE_NAMES.BUDGET_FRIENDLY,
         price: '$92.000',
         base_price: '$50.000',
