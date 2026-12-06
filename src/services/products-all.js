@@ -177,8 +177,42 @@ import parlates_6_pulgadas_pervoi_ctc607 from '../assets/products_section_pictur
 import rackera_2_6x9_ctc_6930_2_drivers from '../assets/products_section_pictures/rackera-2-6x9-ctc6930-2-drivers.jpeg'
 import rackera_2_6x9_ctc6930_2_tweeter_piezo from '../assets/products_section_pictures/rackera-2-6x9-ctc6930-2-tweeter-piezo.jpeg'
 import cable_rca_audiopipe from '../assets/products_section_pictures/cable-rca-audiopipe.jpeg'
+import rackera_2_medios_bajos_pervoi_bala_2_n25 from '../assets/products_section_pictures/rackera-2-medios-bajos-pervoi-bala-2-n25.jpeg'
+import rackera_2_medios_de_6_pervoi_bala_eco_2_n25_2_tweeters_piezo from '../assets/products_section_pictures/rackera-2-medios-de-6-pervoi-bala-eco-2-n25-2-tweeters-piezo.jpeg'
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Rackera 2 Medios de 6.5" pervoi punta bala, 2 Drivers jahro N25 y 2 Tweeters Blauline',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_2_medios_de_6_pervoi_bala_eco_2_n25_2_tweeters_piezo,
+        description: 'Rackera 2 Medios de 6.5" pervoi punta bala CTC-1682 105W RMS, 2 Drivers jahro N25 30W RMS y 2 Tweeters Blauline piezo',
+        badge: null,
+        price: '$124.000',
+        base_price: '$64.700',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Rackera 2 Medios/Bajos pervoi de 6.5" punta bala y 2 Drivers jahro N25',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_2_medios_bajos_pervoi_bala_2_n25,
+        description: 'Rackera 2 Medios/Bajos pervoi de 6.5" punta bala CTC-6564A 80W RMS y 2 Drivers jahro N25 30W RMS',
+        badge: null,
+        price: '$122.000',
+        base_price: '$61.200',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Cable RCA Audiopipe 6.1M',
         category: CATEGORY_NAMES.ACCESORIOS,
@@ -426,7 +460,7 @@ export const ALL_PRODUCTS = ([
         image: medio_de_6_bala_pervoi_ctc6564a,
         description: 'Medios Pervoi de 6.5" punta bala 80W RMS CTC-6564A',
         badge: BADGE_NAMES.NEW,
-        price: '$40.000',
+        price: '$52.000',
         base_price: '$24.200',
         state: true,
         weight: null,
