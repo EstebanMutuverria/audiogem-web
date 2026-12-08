@@ -206,7 +206,7 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Rackera 2 medios rangos 6x9 punta bala, 2 drivers Blauline BD-200 y 2 tweeters pervoi bala',
+        name: 'Rackera curva 2 medios rangos 6x9 punta bala, 2 drivers Blauline BD-200 y 2 tweeters pervoi bala',
         category: CATEGORY_NAMES.RACKERAS,
         brand: null,
         image: rackera_curva_2_medios_6x9_2_drivers_2_tweeters,
