@@ -1523,7 +1523,7 @@ export const ALL_PRODUCTS = ([
         brand: null,
         image: rackera_curva_completa_para_pote_bala,
         description: "Rackera Curva 2 medios de 8' bala Infinity Tech, 2 drivers 250 y 2 super tweeters",
-        badge: null,
+        badge: BADGE_NAMES.OUT_OF_STOCK,
         price: '$298.000',
         base_price: '$216.000',
         state: true,
