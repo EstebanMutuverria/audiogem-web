@@ -184,9 +184,43 @@ import medio_de_6_audiopipe_apmb_620pm from '../assets/products_section_pictures
 import medio_de_8_bala_infinity_tech_250_rms from '../assets/products_section_pictures/medio-de-8-bala-infinity-tech-250-rms.jpeg'
 import procesador_digital_taramps_pro_245 from '../assets/products_section_pictures/procesador-digital-taramps-pro-245.jpeg'
 import rackera_2_parlantes_pervoi_de_6_2_drivers from '../assets/products_section_pictures/rackera-2-parlantes-pervoi-de-6-2-drivers.jpeg'
+import rackera_curva_2_medios_6x9_2_drivers_2_tweeters from '../assets/products_section_pictures/rackera-curva-2-medios-6x9-2-drivers-2-tweeters.jpeg'
+import driver_blauline_bd_200 from '../assets/products_section_pictures/driver-blauline-bd-200.jpeg'
 
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Driver Blauline BD-200 fenólico 200W MAX',
+        category: CATEGORY_NAMES.COMPONENTES,
+        brand: BRAND_NAMES.BLAULINE,
+        image: driver_blauline_bd_200,
+        description: 'Driver Blauline BD-200 70W RMS fenólico',
+        badge: BADGE_NAMES.NEW,
+        price: '$33.000',
+        base_price: '$15.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Rackera curva 2 medios rangos 6x9 punta bala, 2 drivers Blauline BD-200 y 2 tweeters pervoi bala',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_curva_2_medios_6x9_2_drivers_2_tweeters,
+        description: 'Rackera 2 medios rangos 6x9 punta bala 95W RMS, 2 drivers Blauline BD-200 70W RMS y 2 tweeters pervoi bala CTC-14G 35W RMS',
+        badge: BADGE_NAMES.NEW,
+        price: '$189.800',
+        base_price: '$82.900',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Rackera 2 parlantes de 6.5" pervoi CTC-607 y 2 Drivers jahro N25',
         category: CATEGORY_NAMES.RACKERAS,
@@ -924,11 +958,11 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Parlantes 6x9 Pervoi CTC6981 (el par)',
-        category: CATEGORY_NAMES.PARLANTES,
+        name: 'Medios 6x9 Pervoi CTC6981 (el par)',
+        category: CATEGORY_NAMES.COMPONENTES,
         brand: BRAND_NAMES.PERVOI,
         image: parlantes_6x9_pervoi_ctc6981,
-        description: 'Parlantes 6x9 Pervoi CTC6981 95W RMS',
+        description: 'Medios 6x9 Pervoi CTC6981 95W RMS',
         badge: BADGE_NAMES.NEW,
         price: '$50.000',
         base_price: '$34.100',
@@ -1489,7 +1523,7 @@ export const ALL_PRODUCTS = ([
         brand: null,
         image: rackera_curva_completa_para_pote_bala,
         description: "Rackera Curva 2 medios de 8' bala Infinity Tech, 2 drivers 250 y 2 super tweeters",
-        badge: null,
+        badge: BADGE_NAMES.OUT_OF_STOCK,
         price: '$298.000',
         base_price: '$216.000',
         state: true,
@@ -2971,11 +3005,11 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Tweeters Pervoi 300W MAX CTC_14G (el par)',
+        name: 'Tweeters Pervoi 300W MAX CTC-14G (el par)',
         category: CATEGORY_NAMES.COMPONENTES,
         brand: BRAND_NAMES.PERVOI,
         image: tweeter_pervoi_300w_ctc_14g,
-        description: 'Tweeters Pervoi 300W MAX CTC_14G 35W RMS',
+        description: 'Tweeters Pervoi 300W MAX CTC-14G 35W RMS',
         badge: null,
         price: '$25.800',
         base_price: '$15.800',
