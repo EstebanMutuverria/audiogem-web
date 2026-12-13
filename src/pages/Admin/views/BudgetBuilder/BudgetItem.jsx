@@ -7,6 +7,7 @@
  */
 
 import { useAdmin } from '../../../../context/AdminContext';
+import ProductThumb from '../../../../components/admin/ProductThumb';
 import { formatPrice, parsePrice } from '../../../../utils/price';
 import './BudgetItem.css';
 
@@ -33,6 +34,11 @@ const BudgetItem = ({ item, updateQuantity, removeItem }) => {
     return (
         <div className="budget-item">
             <div className="budget-item__info">
+                <ProductThumb
+                    image={isManual ? null : item.product?.image}
+                    name={name}
+                />
+                <div className="budget-item__detail">
                 <span className="budget-item__name">
                     {name}
                     {isManual && (
@@ -62,6 +68,7 @@ const BudgetItem = ({ item, updateQuantity, removeItem }) => {
                         )}
                     </span>
                 )}
+                </div>
             </div>
 
             <div className="budget-item__actions">

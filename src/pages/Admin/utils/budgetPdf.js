@@ -8,7 +8,7 @@
  *  – Summary / totals block
  *  – Footer with branding
  *
- * Receives only public fields (name, price, quantity, subtotal);
+ * Receives only public fields (name, price, quantity, subtotal, image);
  * `base_price` is never part of this interface.
  */
 
@@ -19,6 +19,7 @@ import logoSrc from '../../../assets/imagenes-audiogem/imagen1.png';
 /* ─── Layout constants ────────────────────────────────────────── */
 const MARGIN = 14;
 const PAGE_WIDTH = 210; // A4 mm
+const PAGE_HEIGHT = 297; // A4 mm
 const CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2;
 
 /* ─── Color palette ───────────────────────────────────────────── */
@@ -41,20 +42,30 @@ const COLORS = {
 };
 
 /* ─── Table column definitions ────────────────────────────────── */
-const COL_PRODUCT_W = 82;
+const COL_IMG_W = 16;
+const COL_PRODUCT_W = 66;
 const COL_QTY_W = 22;
 const COL_PRICE_W = 40;
-const COL_SUBTOTAL_W = CONTENT_WIDTH - COL_PRODUCT_W - COL_QTY_W - COL_PRICE_W;
+const COL_SUBTOTAL_W =
+    CONTENT_WIDTH - COL_IMG_W - COL_PRODUCT_W - COL_QTY_W - COL_PRICE_W;
 
 const COLUMNS = [
-    { label: 'Producto', x: MARGIN, width: COL_PRODUCT_W, align: 'left' },
-    { label: 'Cant.', x: MARGIN + COL_PRODUCT_W, width: COL_QTY_W, align: 'center' },
-    { label: 'Precio Unit.', x: MARGIN + COL_PRODUCT_W + COL_QTY_W, width: COL_PRICE_W, align: 'right' },
-    { label: 'Subtotal', x: MARGIN + COL_PRODUCT_W + COL_QTY_W + COL_PRICE_W, width: COL_SUBTOTAL_W, align: 'right' },
+    { label: '', x: MARGIN, width: COL_IMG_W, align: 'center' },
+    { label: 'Producto', x: MARGIN + COL_IMG_W, width: COL_PRODUCT_W, align: 'left' },
+    { label: 'Cant.', x: MARGIN + COL_IMG_W + COL_PRODUCT_W, width: COL_QTY_W, align: 'center' },
+    { label: 'Precio Unit.', x: MARGIN + COL_IMG_W + COL_PRODUCT_W + COL_QTY_W, width: COL_PRICE_W, align: 'right' },
+    { label: 'Subtotal', x: MARGIN + COL_IMG_W + COL_PRODUCT_W + COL_QTY_W + COL_PRICE_W, width: COL_SUBTOTAL_W, align: 'right' },
 ];
 
-const ROW_HEIGHT = 9;
 const TABLE_HEADER_HEIGHT = 10;
+const ROW_PADDING = 2;
+const ROW_MIN_HEIGHT = 9;
+const IMG_SIZE = 12;
+// Approx line height (mm) for 9.5pt Helvetica: 9.5 * 1.15 * (25.4 / 72) ≈ 3.85
+const LINE_HEIGHT = 3.9;
+// Rows must end above this y so the TOTAL block and the footer (y=275) fit.
+const TABLE_BOTTOM_LIMIT = PAGE_HEIGHT - 45;
+const PAGE_TOP = MARGIN;
 
 /* ─── Helpers ─────────────────────────────────────────────────── */
 
@@ -78,12 +89,17 @@ const loadImageAsBase64 = (src) =>
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = img.naturalWidth;
-            canvas.height = img.naturalHeight;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0);
-            resolve(canvas.toDataURL('image/png'));
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                resolve(canvas.toDataURL('image/png'));
+            } catch {
+                // CORS-tainted image: skip it instead of hanging the PDF.
+                resolve(null);
+            }
         };
         img.onerror = () => resolve(null);
         img.src = src;
@@ -193,12 +209,9 @@ const drawMetadata = (doc, header, startY) => {
 };
 
 /**
- * Draw the items table with styled header and alternating rows.
+ * Draw the table header band. Returns the y where data rows start.
  */
-const drawTable = (doc, items, startY) => {
-    let y = startY;
-
-    // ─ Table header ─
+const drawTableHeader = (doc, y) => {
     doc.setFillColor(...COLORS.tableHeaderBg);
     roundedRect(doc, MARGIN, y, CONTENT_WIDTH, TABLE_HEADER_HEIGHT, 2, 'F');
 
@@ -208,6 +221,7 @@ const drawTable = (doc, items, startY) => {
 
     const headerTextY = y + 7;
     COLUMNS.forEach((col) => {
+        if (!col.label) return;
         const textX =
             col.align === 'right'
                 ? col.x + col.width - 3
@@ -218,54 +232,94 @@ const drawTable = (doc, items, startY) => {
     });
 
     // Move y past the header — rows start cleanly below
-    y += TABLE_HEADER_HEIGHT + 1;
+    return y + TABLE_HEADER_HEIGHT + 1;
+};
+
+/**
+ * Draw the items table with styled header and alternating rows.
+ * Each row grows with its wrapped product name (and at least fits the
+ * thumbnail), so multi-line names never overlap the following row.
+ */
+const drawTable = (doc, items, startY) => {
+    let y = drawTableHeader(doc, startY);
+
+    const imgCol = COLUMNS[0];
+    const nameCol = COLUMNS[1];
+    const nameWidth = nameCol.width - 6;
 
     // ─ Data rows ─
     items.forEach((item, idx) => {
+        doc.setFont('Helvetica', 'normal');
+        doc.setFontSize(9.5);
+        const nameLines = doc.splitTextToSize(String(item.name), nameWidth);
+        const minHeight = item.imageData
+            ? IMG_SIZE + ROW_PADDING * 2
+            : ROW_MIN_HEIGHT;
+        const rowHeight = Math.max(
+            minHeight,
+            nameLines.length * LINE_HEIGHT + ROW_PADDING * 2
+        );
+
+        // Page break: new page and repeated header when the row doesn't fit
+        if (y + rowHeight > TABLE_BOTTOM_LIMIT) {
+            doc.addPage();
+            y = drawTableHeader(doc, PAGE_TOP);
+        }
+
         const isEven = idx % 2 === 0;
 
-        // Row background (drawn FROM y, covering ROW_HEIGHT downward)
+        // Row background (drawn FROM y, covering rowHeight downward)
         doc.setFillColor(...(isEven ? COLORS.tableRowEven : COLORS.tableRowOdd));
-        doc.rect(MARGIN, y, CONTENT_WIDTH, ROW_HEIGHT, 'F');
+        doc.rect(MARGIN, y, CONTENT_WIDTH, rowHeight, 'F');
 
         // Bottom border
         doc.setDrawColor(...COLORS.tableBorder);
         doc.setLineWidth(0.2);
-        doc.line(MARGIN, y + ROW_HEIGHT, MARGIN + CONTENT_WIDTH, y + ROW_HEIGHT);
+        doc.line(MARGIN, y + rowHeight, MARGIN + CONTENT_WIDTH, y + rowHeight);
+
+        // Thumbnail, centered in its column and row
+        if (item.imageData) {
+            doc.addImage(
+                item.imageData,
+                'PNG',
+                imgCol.x + (imgCol.width - IMG_SIZE) / 2,
+                y + (rowHeight - IMG_SIZE) / 2,
+                IMG_SIZE,
+                IMG_SIZE
+            );
+        }
 
         // Text baseline — vertically centered inside the row
-        const textY = y + ROW_HEIGHT * 0.65;
+        const textY = y + rowHeight / 2 + 1.2;
 
         doc.setFont('Helvetica', 'normal');
         doc.setFontSize(9.5);
         doc.setTextColor(...COLORS.textPrimary);
 
-        // Product name (may wrap)
-        doc.text(String(item.name), COLUMNS[0].x + 3, textY, {
-            maxWidth: COLUMNS[0].width - 6,
-        });
+        // Product name (may wrap multiple lines; the row grew to fit them)
+        doc.text(nameLines, nameCol.x + 3, y + ROW_PADDING + LINE_HEIGHT * 0.85);
 
         // Quantity (centered)
         doc.setFont('Helvetica', 'bold');
-        doc.text(String(item.quantity), COLUMNS[1].x + COLUMNS[1].width / 2, textY, {
+        doc.text(String(item.quantity), COLUMNS[2].x + COLUMNS[2].width / 2, textY, {
             align: 'center',
         });
 
         // Unit price (right-aligned)
         doc.setFont('Helvetica', 'normal');
         doc.setTextColor(...COLORS.textSecondary);
-        doc.text(formatPrice(item.price), COLUMNS[2].x + COLUMNS[2].width - 3, textY, {
+        doc.text(formatPrice(item.price), COLUMNS[3].x + COLUMNS[3].width - 3, textY, {
             align: 'right',
         });
 
         // Subtotal (right-aligned, bold)
         doc.setFont('Helvetica', 'bold');
         doc.setTextColor(...COLORS.textPrimary);
-        doc.text(formatPrice(item.subtotal), COLUMNS[3].x + COLUMNS[3].width - 3, textY, {
+        doc.text(formatPrice(item.subtotal), COLUMNS[4].x + COLUMNS[4].width - 3, textY, {
             align: 'right',
         });
 
-        y += ROW_HEIGHT;
+        y += rowHeight;
     });
 
     return y;
@@ -302,7 +356,6 @@ const drawTotal = (doc, total, afterTableY) => {
  */
 const drawFooter = (doc) => {
     const footerY = 275;
-    const footerHeight = 22;
 
     // Divider line
     doc.setDrawColor(...COLORS.divider);
@@ -339,7 +392,7 @@ const drawFooter = (doc) => {
 
 /**
  * Build and save the budget PDF document.
- * @param {{ header: { company: string, date: string, clientName?: string, vehicle?: string, validity?: string }, items: Array<{ name: string, price: number, quantity: number, subtotal: number }> }} payload
+ * @param {{ header: { company: string, date: string, clientName?: string, vehicle?: string, validity?: string }, items: Array<{ name: string, price: number, quantity: number, subtotal: number, image?: string|null }> }} payload
  */
 export const buildBudgetPdf = async (payload) => {
     const { header, items } = payload;
@@ -348,6 +401,15 @@ export const buildBudgetPdf = async (payload) => {
     // Load the logo image
     const logoData = await loadImageAsBase64(logoSrc);
 
+    // Load product thumbnails in parallel; a failed image resolves to null
+    // and leaves its cell empty instead of breaking the document.
+    const itemsWithImages = await Promise.all(
+        items.map(async (item) => ({
+            ...item,
+            imageData: item.image ? await loadImageAsBase64(item.image) : null,
+        }))
+    );
+
     // 1. Header band with logo
     const afterHeaderY = drawHeader(doc, header, logoData);
 
@@ -355,7 +417,7 @@ export const buildBudgetPdf = async (payload) => {
     const afterMetaY = drawMetadata(doc, header, afterHeaderY);
 
     // 3. Items table
-    const afterTableY = drawTable(doc, items, afterMetaY);
+    const afterTableY = drawTable(doc, itemsWithImages, afterMetaY);
 
     // 4. Total
     const total = items.reduce((acc, item) => acc + (item.subtotal || 0), 0);

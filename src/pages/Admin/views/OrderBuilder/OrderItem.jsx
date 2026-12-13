@@ -5,12 +5,13 @@
  * cantidad, subtotal de línea y acción de quitar.
  */
 
+import ProductThumb from '../../../../components/admin/ProductThumb';
 import { formatPrice } from '../../../../utils/price';
 import './OrderBuilder.css';
 
 /**
  * @param {Object} props
- * @param {{ uid: string|number, name: string, unitCost: number, quantity: number, manual: boolean }} props.item - Line item del pedido.
+ * @param {{ uid: string|number, name: string, unitCost: number, quantity: number, manual: boolean, image?: string|null }} props.item - Line item del pedido.
  * @param {(uid: string|number, quantity: number) => void} props.updateQuantity
  * @param {(uid: string|number) => void} props.removeItem
  */
@@ -18,15 +19,18 @@ const OrderItem = ({ item, updateQuantity, removeItem }) => {
     return (
         <div className="order-item">
             <div className="order-item__info">
-                <span className="order-item__name">
-                    {item.name}
-                    {item.manual && (
-                        <span className="order-item__badge">Manual</span>
-                    )}
-                </span>
-                <span className="order-item__unit-cost">
-                    costo: {formatPrice(item.unitCost)}
-                </span>
+                <ProductThumb image={item.image ?? null} name={item.name} />
+                <div className="order-item__detail">
+                    <span className="order-item__name">
+                        {item.name}
+                        {item.manual && (
+                            <span className="order-item__badge">Manual</span>
+                        )}
+                    </span>
+                    <span className="order-item__unit-cost">
+                        costo: {formatPrice(item.unitCost)}
+                    </span>
+                </div>
             </div>
 
             <div className="order-item__actions">

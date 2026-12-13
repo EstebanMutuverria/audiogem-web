@@ -57,7 +57,8 @@ const BudgetBuilder = () => {
         }
         setFormError('');
 
-        // Solo campos públicos: name, price (numérico), quantity, subtotal.
+        // Solo campos públicos: name, price (numérico), quantity, subtotal e
+        // imagen de catálogo (null en items manuales).
         // base_price jamás viaja al generador de PDF.
         const items = lineItems.map((item) => {
             const name = item.manual ? item.name : item.product.name;
@@ -69,6 +70,7 @@ const BudgetBuilder = () => {
                 price,
                 quantity: item.quantity,
                 subtotal: price * item.quantity,
+                image: item.manual ? null : (item.product?.image ?? null),
             };
         });
 
