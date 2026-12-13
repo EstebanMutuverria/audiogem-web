@@ -82,107 +82,6 @@
     padding: var(--spacing-6);
 }
 
-.combo-builder__picker {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-3);
-}
-
-.combo-builder__search {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-}
-
-.combo-builder__search-icon {
-    position: absolute;
-    top: 50%;
-    left: var(--spacing-3);
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-text-faint);
-    pointer-events: none;
-}
-
-.combo-builder__search-input {
-    width: 100%;
-    box-sizing: border-box;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-bg-border);
-    border-radius: var(--radius-md);
-    color: var(--color-text);
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    padding: var(--spacing-2) var(--spacing-3) var(--spacing-2) calc(var(--spacing-3) * 2 + 1rem);
-}
-
-.combo-builder__search-input:focus {
-    outline: none;
-    border-color: var(--color-primary);
-}
-
-.combo-builder__search-list {
-    position: absolute;
-    top: calc(100% + var(--spacing-1));
-    left: 0;
-    right: 0;
-    z-index: 20;
-    max-height: 260px;
-    max-width: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    margin: 0;
-    padding: var(--spacing-1);
-    list-style: none;
-    box-sizing: border-box;
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-bg-border);
-    border-radius: var(--radius-md);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-.combo-builder__search-option {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-1);
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: var(--spacing-2) var(--spacing-3);
-    cursor: pointer;
-    transition: background var(--transition-fast);
-}
-
-.combo-builder__search-option:hover {
-    background: rgba(244, 162, 97, 0.1);
-}
-
-.combo-builder__search-option-name {
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text);
-    overflow-wrap: anywhere;
-}
-
-.combo-builder__search-option-cat {
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    line-height: 1.5;
-    text-transform: capitalize;
-    overflow-wrap: anywhere;
-}
-
-.combo-builder__search-empty {
-    padding: var(--spacing-3);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    text-align: center;
-}
-
 .combo-builder__empty {
     font-size: var(--text-base);
     color: var(--color-text-muted);
@@ -266,72 +165,6 @@
 .combo-builder__input:focus {
     outline: none;
     border-color: var(--color-primary);
-}
-
-/* ─── Formulario manual ─── */
-.combo-builder__manual {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-3);
-    padding-top: var(--spacing-6);
-    border-top: 1px solid var(--color-bg-border);
-}
-
-.combo-builder__manual-row {
-    display: flex;
-    align-items: stretch;
-    gap: var(--spacing-3);
-    flex-wrap: wrap;
-}
-
-.combo-builder__manual-input {
-    flex: 1 1 160px;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-bg-border);
-    border-radius: var(--radius-md);
-    color: var(--color-text);
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    padding: var(--spacing-2) var(--spacing-3);
-    transition: border-color var(--transition-fast);
-    box-sizing: border-box;
-}
-
-.combo-builder__manual-input:focus {
-    outline: none;
-    border-color: var(--color-primary);
-}
-
-.combo-builder__manual-input--price {
-    flex: 0 1 120px;
-    max-width: 120px;
-    text-align: right;
-}
-
-.combo-builder__manual-add {
-    flex-shrink: 0;
-    padding: var(--spacing-2) var(--spacing-4);
-    background: var(--gradient-primary);
-    border: none;
-    border-radius: var(--radius-md);
-    color: var(--color-white);
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-semibold);
-    cursor: pointer;
-    transition: opacity var(--transition-fast), transform var(--transition-fast);
-}
-
-.combo-builder__manual-add:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-}
-
-.combo-builder__manual-error {
-    font-size: var(--text-sm);
-    color: var(--color-error);
-    margin: 0;
-    line-height: 1.4;
 }
 
 /* Lista de combos guardados */
@@ -438,7 +271,7 @@
     }
 }
 
-/* Muy pequeño: el picker se adapta y se reduce el padding de las tarjetas. */
+/* Muy pequeño: se reduce el padding de las tarjetas. */
 @media (max-width: 480px) {
 
     .combo-builder__products,

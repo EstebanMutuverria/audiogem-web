@@ -1,18 +1,18 @@
 /**
  * OrderBuilder.jsx
- * Orquestador de pedidos de compra a proveedor: picker de productos del
- * catálogo con buscador, formulario de productos cargados a mano,
- * line items con steppers, proveedor, resumen de costo, listado de
- * pedidos guardados y persistencia en localStorage.
+ * Orquestador de pedidos de compra a proveedor: buscador compartido de
+ * productos del catálogo, formulario de productos cargados a mano, line items
+ * con steppers, proveedor, resumen de costo, listado de pedidos guardados y
+ * persistencia en localStorage.
  * Compone useOrder, OrderItem, OrderSummary y el servicio orders.
  */
 
-import { useState, useRef, useEffect, useMemo } from 'react';
-import { FiSearch, FiTrash2 } from 'react-icons/fi';
-import { ALL_PRODUCTS } from '../../../../services/productsData';
+import { useState } from 'react';
+import { FiTrash2 } from 'react-icons/fi';
 import { loadOrders, addOrder, deleteOrder } from '../../../../services/orders';
 import { useOrder } from '../../hooks/useOrder';
-import { parsePrice, formatPrice } from '../../../../utils/price';
+import ProductSearch from '../../../../components/admin/ProductSearch';
+import ManualProductForm from '../../../../components/admin/ManualProductForm';
 import OrderItem from './OrderItem';
 import OrderSummary from './OrderSummary';
 import ComboDetailModal from '../ComboBuilder/ComboDetailModal';
@@ -32,17 +32,6 @@ const OrderBuilder = () => {
         clearOrder,
     } = useOrder();
 
-    // Estado del buscador de productos
-    const [query, setQuery] = useState('');
-    const [selectedProductId, setSelectedProductId] = useState('');
-    const [isPickerOpen, setIsPickerOpen] = useState(false);
-    const pickerRef = useRef(null);
-
-    // Estado del formulario manual
-    const [manualName, setManualName] = useState('');
-    const [manualPrice, setManualPrice] = useState('');
-    const [manualError, setManualError] = useState('');
-
     // Pedidos guardados en localStorage (se cargan una vez al montar)
     const [savedOrders, setSavedOrders] = useState(() => loadOrders());
 
@@ -52,76 +41,13 @@ const OrderBuilder = () => {
     // Error del guardado (proveedor incompleto)
     const [saveError, setSaveError] = useState('');
 
-    const selectedProduct = ALL_PRODUCTS.find(
-        (product) => product.id === selectedProductId
-    );
-
-    // Filtra productos activos (state: true) por nombre o categoría.
-    const filteredProducts = useMemo(() => {
-        const term = query.trim().toLowerCase();
-        if (!term) return [];
-        return ALL_PRODUCTS.filter(
-            (product) =>
-                product.state === true &&
-                (product.name.toLowerCase().includes(term) ||
-                    (product.category || '').toLowerCase().includes(term))
-        );
-    }, [query]);
-
-    // Cierra el dropdown al hacer clic fuera del buscador.
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (pickerRef.current && !pickerRef.current.contains(event.target)) {
-                setIsPickerOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
-
-    const handleSearchChange = (value) => {
-        setQuery(value);
-        // Si el usuario edita el texto, la selección vigente deja de coincidir.
-        setSelectedProductId('');
-        setIsPickerOpen(true);
-    };
-
-    const handleSelectProduct = (product) => {
-        setSelectedProductId(product.id);
-        setQuery(product.name);
-        setIsPickerOpen(false);
-    };
-
-    const handleAddProduct = () => {
-        if (selectedProduct) {
-            addCatalogItem(selectedProduct);
-        }
-        setQuery('');
-        setSelectedProductId('');
-    };
-
-    const handleAddManual = () => {
-        if (!manualName.trim()) {
-            setManualError('Ingresá el nombre del producto.');
-            return;
-        }
-        if (parsePrice(manualPrice) <= 0) {
-            setManualError('Ingresá un precio de costo mayor a $0.');
-            return;
-        }
-
-        addManualItem(manualName, manualPrice);
-        setManualName('');
-        setManualPrice('');
-        setManualError('');
-    };
+    // Fuerza el remonte del formulario manual al limpiar el pedido.
+    const [manualFormKey, setManualFormKey] = useState(0);
 
     const handleClear = () => {
         clearOrder();
-        setManualName('');
-        setManualPrice('');
-        setManualError('');
         setSaveError('');
+        setManualFormKey((key) => key + 1);
     };
 
     const handleSave = () => {
@@ -179,125 +105,18 @@ const OrderBuilder = () => {
             </header>
 
             <div className="order-builder__layout">
-                {/* Columna izquierda: picker + manual + line items */}
+                {/* Columna izquierda: buscador + carga manual + line items */}
                 <div className="order-builder__products">
-                    <div className="order-builder__picker">
-                        <label className="order-builder__field-label" htmlFor="order-product-search">
-                            Producto del catálogo
-                        </label>
-                        <div className="order-builder__picker-row">
-                            <div className="order-builder__search" ref={pickerRef}>
-                                <div className="order-builder__search-icon">
-                                    <FiSearch aria-hidden="true" />
-                                </div>
-                                <input
-                                    id="order-product-search"
-                                    className="order-builder__search-input"
-                                    type="text"
-                                    value={query}
-                                    onChange={(e) => handleSearchChange(e.target.value)}
-                                    onFocus={() => setIsPickerOpen(true)}
-                                    placeholder="Buscar por nombre o categoría…"
-                                    autoComplete="off"
-                                    aria-label="Buscar producto del catálogo"
-                                    aria-expanded={isPickerOpen}
-                                    aria-controls="order-product-options"
-                                />
-                                {isPickerOpen && (
-                                    <ul
-                                        id="order-product-options"
-                                        className="order-builder__search-list"
-                                        role="listbox"
-                                        aria-label="Resultados de productos"
-                                    >
-                                        {filteredProducts.length > 0 ? (
-                                            filteredProducts.map((product) => (
-                                                <li key={product.id} role="option" aria-selected={product.id === selectedProductId}>
-                                                    <button
-                                                        type="button"
-                                                        className="order-builder__search-option"
-                                                        onClick={() => handleSelectProduct(product)}
-                                                    >
-                                                        <span className="order-builder__search-option-name">
-                                                            {product.name}
-                                                        </span>
-                                                        {product.category && (
-                                                            <span className="order-builder__search-option-cat">
-                                                                {product.category}
-                                                            </span>
-                                                        )}
-                                                    </button>
-                                                </li>
-                                            ))
-                                        ) : (
-                                            <li className="order-builder__search-empty">
-                                                {query.trim()
-                                                    ? `Sin resultados para "${query.trim()}"`
-                                                    : 'Escribí para buscar productos…'}
-                                            </li>
-                                        )}
-                                    </ul>
-                                )}
-                            </div>
-                            <button
-                                type="button"
-                                className="order-builder__add-btn"
-                                onClick={handleAddProduct}
-                            >
-                                Agregar
-                            </button>
-                        </div>
-                        {selectedProduct ? (
-                            <span className="order-builder__picker-price">
-                                Costo base: {formatPrice(parsePrice(selectedProduct.base_price))}
-                            </span>
-                        ) : (
-                            query.trim() && (
-                                <span className="order-builder__search-hint">
-                                    Seleccioná un producto de la lista para agregarlo.
-                                </span>
-                            )
-                        )}
-                    </div>
-
-                    <div className="order-builder__manual">
-                        <label className="order-builder__field-label" htmlFor="order-manual-name">
-                            Producto no cargado (a mano)
-                        </label>
-                        <div className="order-builder__manual-row">
-                            <input
-                                id="order-manual-name"
-                                type="text"
-                                className="order-builder__manual-input order-builder__manual-input--name"
-                                value={manualName}
-                                onChange={(e) => setManualName(e.target.value)}
-                                placeholder="Nombre del producto"
-                                autoComplete="off"
-                            />
-                            <input
-                                id="order-manual-price"
-                                type="text"
-                                className="order-builder__manual-input order-builder__manual-input--price"
-                                value={manualPrice}
-                                onChange={(e) => setManualPrice(e.target.value)}
-                                placeholder="$"
-                                inputMode="numeric"
-                                autoComplete="off"
-                            />
-                            <button
-                                type="button"
-                                className="order-builder__manual-add"
-                                onClick={handleAddManual}
-                            >
-                                Agregar
-                            </button>
-                        </div>
-                        {manualError && (
-                            <p className="order-builder__manual-error" role="alert">
-                                {manualError}
-                            </p>
-                        )}
-                    </div>
+                    <ProductSearch
+                        id="order-product-search"
+                        onSelect={addCatalogItem}
+                    />
+                    <ManualProductForm
+                        key={manualFormKey}
+                        idPrefix="order"
+                        priceError="Ingresá un precio de costo mayor a $0."
+                        onAdd={addManualItem}
+                    />
 
                     {isEmpty ? (
                         <p className="order-builder__empty">
