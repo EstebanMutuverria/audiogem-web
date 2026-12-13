@@ -1,15 +1,18 @@
 /**
  * BudgetBuilder.jsx
- * Orquestador de presupuestos de administración: picker de productos del
- * catálogo, line items con steppers, formulario de metadatos y descarga de
- * PDF. Compone useBudget, BudgetItem, BudgetSummary y buildBudgetPdf.
+ * Orquestador de presupuestos de administración: buscador compartido de
+ * productos del catálogo, formulario de productos cargados a mano, line items
+ * con steppers, formulario de metadatos, resumen con ganancia en tiempo real
+ * y descarga de PDF. Compone useBudget, BudgetItem, BudgetSummary y
+ * buildBudgetPdf.
  */
 
-import { useState, useRef, useEffect, useMemo } from 'react';
-import { ALL_PRODUCTS } from '../../../../services/productsData';
+import { useState } from 'react';
 import { useBudget } from '../../hooks/useBudget';
 import { buildBudgetPdf } from '../../utils/budgetPdf';
 import { parsePrice } from '../../../../utils/price';
+import ProductSearch from '../../../../components/admin/ProductSearch';
+import ManualProductForm from '../../../../components/admin/ManualProductForm';
 import BudgetItem from './BudgetItem';
 import BudgetSummary from './BudgetSummary';
 import './BudgetBuilder.css';
@@ -18,110 +21,69 @@ const BudgetBuilder = () => {
     const {
         lineItems,
         budgetTotal,
+        totalBasePrice,
+        profit,
         addItem,
+        addManualItem,
         updateQuantity,
         removeItem,
         clearBudget,
         isEmpty,
     } = useBudget();
 
-    const [selectedProductId, setSelectedProductId] = useState('');
-    const [company, setCompany] = useState('');
     const [date, setDate] = useState('');
     const [clientName, setClientName] = useState('');
     const [vehicle, setVehicle] = useState('');
     const [validity, setValidity] = useState('');
     const [formError, setFormError] = useState('');
-
-    // Estado del buscador de productos
-    const [query, setQuery] = useState('');
-    const [isPickerOpen, setIsPickerOpen] = useState(false);
-    const pickerRef = useRef(null);
-
-    const selectedProduct = ALL_PRODUCTS.find((product) => product.id === selectedProductId);
-
-    // Filtra productos activos (state: true) por nombre o descripción.
-    // Sin texto, devuelve el catálogo activo completo (la lista es scrolleable).
-    const filteredProducts = useMemo(() => {
-        const activeProducts = ALL_PRODUCTS.filter((product) => product.state === true);
-        const term = query.trim().toLowerCase();
-        if (!term) return activeProducts;
-        return activeProducts.filter(
-            (product) =>
-                product.name.toLowerCase().includes(term) ||
-                (product.description || '').toLowerCase().includes(term)
-        );
-    }, [query]);
-
-    // Cierra el dropdown al hacer clic fuera del buscador.
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (pickerRef.current && !pickerRef.current.contains(event.target)) {
-                setIsPickerOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
-
-    const handleSelectProduct = (product) => {
-        setSelectedProductId(product.id);
-        setQuery(product.name);
-        setIsPickerOpen(false);
-    };
-
-    const handleSearchChange = (value) => {
-        setQuery(value);
-        // Si el usuario edita el texto, la selección vigente deja de coincidir.
-        setSelectedProductId('');
-        setIsPickerOpen(true);
-    };
-
-    const handleAddProduct = () => {
-        if (selectedProduct) {
-            addItem(selectedProduct);
-        }
-        setQuery('');
-        setSelectedProductId('');
-    };
+    const [manualFormKey, setManualFormKey] = useState(0);
 
     const handleClear = () => {
         clearBudget();
-        setCompany('');
         setDate('');
         setClientName('');
         setVehicle('');
         setValidity('');
         setFormError('');
+        setManualFormKey((key) => key + 1);
     };
 
     const handleDownload = async () => {
         if (isEmpty) return;
 
-        if (!company.trim() || !date) {
-            setFormError('Completá Empresa y Fecha para generar el presupuesto.');
+        if (!date) {
+            setFormError('Completá la fecha para generar el presupuesto.');
             return;
         }
         setFormError('');
 
         // Solo campos públicos: name, price (numérico), quantity, subtotal.
         // base_price jamás viaja al generador de PDF.
-        const items = lineItems.map(({ product, quantity }) => {
-            const price = parsePrice(product.price);
+        const items = lineItems.map((item) => {
+            const name = item.manual ? item.name : item.product.name;
+            const price = item.manual
+                ? parsePrice(item.price)
+                : parsePrice(item.product.price);
             return {
-                name: product.name,
+                name,
                 price,
-                quantity,
-                subtotal: price * quantity,
+                quantity: item.quantity,
+                subtotal: price * item.quantity,
             };
         });
 
-        const header = { company: company.trim(), date };
+        // Empresa emisora fija: todos los presupuestos salen a nombre de
+        // Audio Gem. El input de Empresa es solo informativo (readOnly).
+        const header = { company: 'Audio Gem', date };
         if (clientName.trim()) header.clientName = clientName.trim();
         if (vehicle.trim()) header.vehicle = vehicle.trim();
         if (validity.trim()) header.validity = validity.trim();
 
-        await buildBudgetPdf({ header, items });
+        try {
+            await buildBudgetPdf({ header, items });
+        } catch {
+            setFormError('No se pudo generar el presupuesto. Intentá de nuevo.');
+        }
     };
 
     return (
@@ -130,8 +92,9 @@ const BudgetBuilder = () => {
                 <div className="budget-builder__heading">
                     <span className="budget-builder__label">Nuevo presupuesto</span>
                     <p className="budget-builder__hint">
-                        Seleccioná productos del catálogo, ajustá cantidades y
-                        completá los datos para generar el PDF.
+                        Seleccioná productos del catálogo o cargá productos a
+                        mano, ajustá cantidades y completá los datos para
+                        generar el PDF.
                     </p>
                 </div>
                 <button
@@ -146,94 +109,28 @@ const BudgetBuilder = () => {
             </header>
 
             <div className="budget-builder__layout">
-                {/* Columna izquierda: picker + line items */}
+                {/* Columna izquierda: buscador + carga manual + line items */}
                 <div className="budget-builder__products">
-                    <div className="budget-builder__picker">
-                        <label className="budget-builder__field-label" htmlFor="budget-product-search">
-                            Producto del catálogo
-                        </label>
-                        <div className="budget-builder__picker-row">
-                            <div
-                                className="budget-builder__search"
-                                ref={pickerRef}
-                            >
-                                <input
-                                    id="budget-product-search"
-                                    className="budget-builder__search-input"
-                                    type="text"
-                                    value={query}
-                                    onChange={(e) => handleSearchChange(e.target.value)}
-                                    onFocus={() => setIsPickerOpen(true)}
-                                    placeholder="Buscar por nombre o descripción…"
-                                    autoComplete="off"
-                                    aria-label="Buscar producto del catálogo"
-                                    aria-expanded={isPickerOpen}
-                                    aria-controls="budget-product-options"
-                                />
-                                {isPickerOpen && (
-                                    <ul
-                                        id="budget-product-options"
-                                        className="budget-builder__search-list"
-                                        role="listbox"
-                                        aria-label="Resultados de productos"
-                                    >
-                                        {filteredProducts.length > 0 ? (
-                                            filteredProducts.map((product) => (
-                                                <li key={product.id} role="option" aria-selected={product.id === selectedProductId}>
-                                                    <button
-                                                        type="button"
-                                                        className="budget-builder__search-option"
-                                                        onClick={() => handleSelectProduct(product)}
-                                                    >
-                                                        <span className="budget-builder__search-option-name">
-                                                            {product.name}
-                                                        </span>
-                                                        {product.description && (
-                                                            <span className="budget-builder__search-option-desc">
-                                                                {product.description}
-                                                            </span>
-                                                        )}
-                                                    </button>
-                                                </li>
-                                            ))
-                                        ) : (
-                                            <li className="budget-builder__search-empty">
-                                                Sin resultados para “{query.trim()}”
-                                            </li>
-                                        )}
-                                    </ul>
-                                )}
-                            </div>
-                            <button
-                                type="button"
-                                className="budget-builder__add-btn"
-                                onClick={handleAddProduct}
-                            >
-                                Agregar
-                            </button>
-                        </div>
-                        {selectedProduct ? (
-                            <span className="budget-builder__picker-price">
-                                {selectedProduct.price}
-                            </span>
-                        ) : (
-                            query.trim() && (
-                                <span className="budget-builder__search-hint">
-                                    Seleccioná un producto de la lista para agregarlo.
-                                </span>
-                            )
-                        )}
-                    </div>
+                    <ProductSearch
+                        id="budget-product-search"
+                        onSelect={addItem}
+                    />
+                    <ManualProductForm
+                        key={manualFormKey}
+                        idPrefix="budget"
+                        priceError="Ingresá un precio de venta mayor a $0."
+                        onAdd={addManualItem}
+                    />
 
                     {isEmpty ? (
                         <p className="budget-builder__empty">
-                            Todavía no elegiste productos. Agregá al menos uno desde el catálogo
-                            para empezar a armar el presupuesto.
+                            Todavía no elegiste productos. Agregá al menos uno desde el
+                            catálogo o cargalo a mano para empezar a armar el presupuesto.
                         </p>
                     ) : (
                         <ul className="budget-builder__list">
                             {lineItems.map((item) => (
-                                <li key={item.product.id} className="budget-builder__list-item">
+                                <li key={item.uid} className="budget-builder__list-item">
                                     <BudgetItem
                                         item={item}
                                         updateQuantity={updateQuantity}
@@ -262,10 +159,10 @@ const BudgetBuilder = () => {
                                 id="budget-company"
                                 type="text"
                                 className="budget-builder__input"
-                                value={company}
-                                onChange={(e) => setCompany(e.target.value)}
+                                value='Audio Gem'
                                 required
                                 placeholder="Nombre de la empresa"
+                                readOnly
                             />
                         </div>
 
@@ -334,6 +231,8 @@ const BudgetBuilder = () => {
 
                     <BudgetSummary
                         budgetTotal={budgetTotal}
+                        totalBasePrice={totalBasePrice}
+                        profit={profit}
                         isEmpty={isEmpty}
                         onDownload={handleDownload}
                     />
