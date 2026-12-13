@@ -186,9 +186,43 @@ import procesador_digital_taramps_pro_245 from '../assets/products_section_pictu
 import rackera_2_parlantes_pervoi_de_6_2_drivers from '../assets/products_section_pictures/rackera-2-parlantes-pervoi-de-6-2-drivers.jpeg'
 import rackera_curva_2_medios_6x9_2_drivers_2_tweeters from '../assets/products_section_pictures/rackera-curva-2-medios-6x9-2-drivers-2-tweeters.jpeg'
 import driver_blauline_bd_200 from '../assets/products_section_pictures/driver-blauline-bd-200.jpeg'
+import rackera_2_medios_de_8_jahro_2_drivers_2_supertweeters from '../assets/products_section_pictures/rackera-2-medios-de-8-jahro-2-drivers-2-supertrweeters.jpeg'
+import rackera_2_medios_infinity_in836_2_drivers_250_2_supertweeters from '../assets/products_section_pictures/rackera-2-medios-infinity-in836-2-drivers-250-2-supertweeters.jpeg'
 
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Rackera curva 2 medios de 8" Infinity Tech IN-836, 2 Drivers Bomber DB-200 X y 2 Super Tweeters Bomber STB350 + Capacitores',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_2_medios_infinity_in836_2_drivers_250_2_supertweeters,
+        description: 'Rackera curva 2 medios de 8" Infinity Tech IN-836 250W RMS c/u, 2 Drivers Bomber DB-200 X 100W RMS c/u y 2 Super Tweeters Bomber STB350 100W RMS c/u + Capacitores',
+        badge: BADGE_NAMES.TOP_QUALITY,
+        price: '$390.000',
+        base_price: '$249.800',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Rackera curva 2 medios de 8" Jahro, 2 Drivers BD-200 Blauline Fenolico y 2 Super Tweeters Bomber STB350 + Capacitores',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_2_medios_de_8_jahro_2_drivers_2_supertweeters,
+        description: 'Rackera curva 2 medios de 8" Jahro 70W RMS c/u, 2 Drivers BD-200 Blauline Fenolico 75W RMS c/u y 2 Super Tweeters Bomber STB350 100W RMS c/u + Capacitores',
+        badge: BADGE_NAMES.BEST_SELLER,
+        price: '$262.000',
+        base_price: '$152.200',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Driver Blauline BD-200 fenólico 200W MAX',
         category: CATEGORY_NAMES.COMPONENTES,
