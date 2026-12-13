@@ -82,128 +82,6 @@
     padding: var(--spacing-6);
 }
 
-.budget-builder__picker {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-3);
-}
-
-.budget-builder__picker-row {
-    display: flex;
-    gap: var(--spacing-3);
-}
-
-.budget-builder__search {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-}
-
-.budget-builder__search-input {
-    width: 100%;
-    box-sizing: border-box;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-bg-border);
-    border-radius: var(--radius-md);
-    color: var(--color-text);
-    font-family: var(--font-body);
-    font-size: var(--text-base);
-    padding: var(--spacing-2) var(--spacing-3);
-}
-
-.budget-builder__search-input:focus {
-    outline: none;
-    border-color: var(--color-primary);
-}
-
-.budget-builder__search-list {
-    position: absolute;
-    top: calc(100% + var(--spacing-1));
-    left: 0;
-    right: 0;
-    z-index: 20;
-    max-height: 260px;
-    max-width: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    margin: 0;
-    padding: var(--spacing-1);
-    list-style: none;
-    box-sizing: border-box;
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-bg-border);
-    border-radius: var(--radius-md);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-.budget-builder__search-option {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-1);
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: var(--spacing-2) var(--spacing-3);
-    cursor: pointer;
-    transition: background var(--transition-fast);
-}
-
-.budget-builder__search-option:hover {
-    background: rgba(244, 162, 97, 0.1);
-}
-
-.budget-builder__search-option-name {
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text);
-    overflow-wrap: anywhere;
-}
-
-.budget-builder__search-option-desc {
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.budget-builder__search-empty {
-    padding: var(--spacing-3);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    text-align: center;
-}
-
-.budget-builder__search-hint {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-}
-
-.budget-builder__add-btn {
-    background: var(--gradient-primary);
-    border: none;
-    border-radius: var(--radius-md);
-    color: var(--color-white);
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-semibold);
-    padding: var(--spacing-2) var(--spacing-4);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: opacity var(--transition-fast);
-}
-
-.budget-builder__add-btn:hover {
-    opacity: 0.85;
-}
-
-.budget-builder__picker-price {
-    font-size: var(--text-sm);
-    color: var(--color-primary-light);
-    font-weight: var(--font-weight-semibold);
-}
-
 .budget-builder__empty {
     font-size: var(--text-base);
     color: var(--color-text-muted);
@@ -310,20 +188,10 @@
     }
 }
 
-/* Muy pequeño: el picker deja de ser una fila y se apila para que el input
-   y el botón "Agregar" no se compriman ni desborden (base 320px). */
+/* Muy pequeño: se reduce el padding de las tarjetas (base 320px). */
 @media (max-width: 480px) {
     .budget-builder__products,
     .budget-builder__form {
         padding: var(--spacing-4);
-    }
-
-    .budget-builder__picker-row {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .budget-builder__add-btn {
-        width: 100%;
     }
 }

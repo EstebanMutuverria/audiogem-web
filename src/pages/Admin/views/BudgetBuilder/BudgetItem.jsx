@@ -1,8 +1,9 @@
 /**
  * BudgetItem.jsx
- * Fila de un line item dentro del presupuesto: nombre del producto,
- * steppers de cantidad (+/-), subtotal de la línea y acción de quitar.
- * Refleja el patrón de steppers/subtotal de CartDrawer.jsx.
+ * Fila de un line item dentro del presupuesto: nombre del producto (con badge
+ * "Manual" para productos cargados a mano), precio unitario de venta, costo
+ * base (admin-only), steppers de cantidad, subtotal de la línea y acción de
+ * quitar. Refleja el patrón de steppers/subtotal de ComboItem.jsx.
  */
 
 import { useAdmin } from '../../../../context/AdminContext';
@@ -11,26 +12,54 @@ import './BudgetItem.css';
 
 /**
  * @param {Object} props
- * @param {{ product: Object, quantity: number }} props.item - Line item del presupuesto.
- * @param {(productId: string, quantity: number) => void} props.updateQuantity
- * @param {(productId: string) => void} props.removeItem
+ * @param {{ uid: string|number, product?: Object, quantity: number, manual?: boolean, name?: string, price?: string|number }} props.item - Line item del presupuesto.
+ * @param {(uid: string|number, quantity: number) => void} props.updateQuantity
+ * @param {(uid: string|number) => void} props.removeItem
  */
 const BudgetItem = ({ item, updateQuantity, removeItem }) => {
-    const { product, quantity } = item;
-    const { name, price, base_price } = product;
+    const { quantity } = item;
+    const isManual = item.manual === true;
     const { isAdmin } = useAdmin();
+
+    // Los items manuales guardan nombre y precio de venta propios.
+    const name = isManual ? item.name : item.product.name;
+    const price = isManual ? item.price : item.product.price;
+    const basePrice = isManual ? null : item.product.base_price;
 
     const unitPrice = parsePrice(price);
     const subtotal = unitPrice * quantity;
+    const hasNullBasePrice = !isManual && (!basePrice || basePrice === '');
 
     return (
         <div className="budget-item">
             <div className="budget-item__info">
-                <span className="budget-item__name">{name}</span>
-                <span className="budget-item__unit-price">{price} c/u</span>
-                {isAdmin && base_price && (
-                    <span className="budget-item__cost" title="Precio base (costo)">
-                        💰 Costo: {base_price}
+                <span className="budget-item__name">
+                    {name}
+                    {isManual && (
+                        <span className="budget-item__badge">Manual</span>
+                    )}
+                </span>
+                <span className="budget-item__unit-price">
+                    {isManual ? formatPrice(unitPrice) : price} c/u
+                </span>
+                {isAdmin && !isManual && (
+                    <span
+                        className="budget-item__cost"
+                        title={
+                            hasNullBasePrice
+                                ? 'Precio base no disponible'
+                                : 'Precio base (costo)'
+                        }
+                    >
+                        💰 Costo:{' '}
+                        {hasNullBasePrice ? (
+                            <>
+                                <span className="budget-item__cost-warning">$0</span>{' '}
+                                ⚠️
+                            </>
+                        ) : (
+                            basePrice
+                        )}
                     </span>
                 )}
             </div>
@@ -40,7 +69,7 @@ const BudgetItem = ({ item, updateQuantity, removeItem }) => {
                     <button
                         type="button"
                         className="budget-item__qty-btn"
-                        onClick={() => updateQuantity(product.id, quantity - 1)}
+                        onClick={() => updateQuantity(item.uid, quantity - 1)}
                         aria-label={`Restar uno a ${name}`}
                     >
                         –
@@ -49,7 +78,7 @@ const BudgetItem = ({ item, updateQuantity, removeItem }) => {
                     <button
                         type="button"
                         className="budget-item__qty-btn"
-                        onClick={() => updateQuantity(product.id, quantity + 1)}
+                        onClick={() => updateQuantity(item.uid, quantity + 1)}
                         aria-label={`Sumar uno a ${name}`}
                     >
                         +
@@ -61,7 +90,7 @@ const BudgetItem = ({ item, updateQuantity, removeItem }) => {
                 <button
                     type="button"
                     className="budget-item__remove"
-                    onClick={() => removeItem(product.id)}
+                    onClick={() => removeItem(item.uid)}
                     aria-label={`Quitar ${name} del presupuesto`}
                     title="Eliminar producto"
                 >

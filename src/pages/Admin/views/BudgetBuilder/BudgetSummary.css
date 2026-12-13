@@ -30,6 +30,32 @@
     text-shadow: 0 0 10px rgba(72, 149, 239, 0.2);
 }
 
+.budget-summary__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+.budget-summary__amount {
+    color: var(--color-primary);
+    font-size: var(--text-lg);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.budget-summary__amount--base {
+    color: var(--color-text-muted);
+}
+
+.budget-summary__amount--profit {
+    color: var(--color-success);
+}
+
 .budget-summary__empty {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
