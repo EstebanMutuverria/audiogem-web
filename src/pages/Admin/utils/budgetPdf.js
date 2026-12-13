@@ -14,13 +14,16 @@
 
 import { jsPDF } from 'jspdf';
 import { formatPrice } from '../../../utils/price';
-import logoSrc from '../../../assets/imagenes-audiogem/imagen1.png';
+import bannerSrc from '../../../assets/imagenes-audiogem/pdf-banner.png';
 
 /* ─── Layout constants ────────────────────────────────────────── */
 const MARGIN = 14;
 const PAGE_WIDTH = 210; // A4 mm
 const PAGE_HEIGHT = 297; // A4 mm
 const CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2;
+// Cropped brand banner (pdf-banner.png, logo band only): 2048x351 px
+const BANNER_ASPECT = 2048 / 351;
+const HEADER_BAND_H = PAGE_WIDTH / BANNER_ASPECT;
 
 /* ─── Color palette ───────────────────────────────────────────── */
 const COLORS = {
@@ -30,12 +33,12 @@ const COLORS = {
     accentDark: [0, 120, 210],      // Darker blue for contrast
     textPrimary: [30, 30, 40],      // Dark charcoal
     textSecondary: [100, 100, 115], // Muted gray
-    tableHeaderBg: [30, 30, 44],    // Dark table header
+    tableHeaderBg: [10, 10, 14],    // Near-black, matches the banner band
     tableHeaderText: [255, 255, 255],
     tableRowEven: [245, 247, 252],  // Very light blue-gray
     tableRowOdd: [255, 255, 255],   // White
     tableBorder: [220, 225, 235],   // Subtle border
-    totalBg: [235, 240, 250],       // Light blue tint
+    totalBg: [10, 10, 14],          // Near-black total block
     divider: [200, 205, 215],       // Soft divider
     footerBg: [245, 247, 252],
     footerText: [120, 125, 135],
@@ -115,51 +118,37 @@ const roundedRect = (doc, x, y, w, h, r, style = 'F') => {
 /* ─── Section renderers ───────────────────────────────────────── */
 
 /**
- * Draw the dark header band with logo and title.
+ * Draw the brand banner image full-bleed across the top of the page,
+ * then the document title and date below it (right side).
  * Returns the Y coordinate after the header.
  */
-const drawHeader = (doc, header, logoData) => {
-    const headerHeight = 42;
-
-    // Dark background band
-    doc.setFillColor(...COLORS.headerBg);
-    doc.rect(0, 0, PAGE_WIDTH, headerHeight, 'F');
-
-    // Accent line at bottom of header
-    doc.setFillColor(...COLORS.accent);
-    doc.rect(0, headerHeight, PAGE_WIDTH, 1.2, 'F');
-
-    // Logo (left side)
-    if (logoData) {
-        const logoH = 28;
-        const logoW = logoH * 1.5; // approximate aspect ratio
-        const logoY = (headerHeight - logoH) / 2;
-        doc.addImage(logoData, 'PNG', MARGIN, logoY, logoW, logoH);
+const drawHeader = (doc, header, bannerData) => {
+    if (bannerData) {
+        doc.addImage(bannerData, 'PNG', 0, 0, PAGE_WIDTH, HEADER_BAND_H);
+    } else {
+        // Fallback dark band if the banner image fails to load
+        doc.setFillColor(...COLORS.headerBg);
+        doc.rect(0, 0, PAGE_WIDTH, HEADER_BAND_H, 'F');
+        doc.setFillColor(...COLORS.accent);
+        doc.rect(0, HEADER_BAND_H, PAGE_WIDTH, 1.2, 'F');
     }
 
-    // Title "PRESUPUESTO" (right side)
+    // Title below the banner (right side)
+    const titleY = HEADER_BAND_H + 11;
     doc.setFont('Helvetica', 'bold');
-    doc.setFontSize(22);
-    doc.setTextColor(...COLORS.headerText);
-    doc.text('PRESUPUESTO', PAGE_WIDTH - MARGIN, 20, { align: 'right' });
+    doc.setFontSize(15);
+    doc.setTextColor(...COLORS.textPrimary);
+    doc.text('PRESUPUESTO', PAGE_WIDTH - MARGIN, titleY, { align: 'right' });
 
     // Date below title
     if (header.date) {
         doc.setFont('Helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(180, 185, 200);
-        doc.text(header.date, PAGE_WIDTH - MARGIN, 28, { align: 'right' });
+        doc.setFontSize(9.5);
+        doc.setTextColor(...COLORS.textSecondary);
+        doc.text(header.date, PAGE_WIDTH - MARGIN, titleY + 6, { align: 'right' });
     }
 
-    // Budget number / company small text
-    if (header.company) {
-        doc.setFont('Helvetica', 'normal');
-        doc.setFontSize(9);
-        doc.setTextColor(150, 155, 170);
-        doc.text(header.company, PAGE_WIDTH - MARGIN, 35, { align: 'right' });
-    }
-
-    return headerHeight + 1.2;
+    return HEADER_BAND_H + 21;
 };
 
 /**
@@ -178,7 +167,7 @@ const drawMetadata = (doc, header, startY) => {
 
     // Info card background
     const cardHeight = fields.length * 8 + 10;
-    doc.setFillColor(248, 250, 255);
+    doc.setFillColor(255, 255, 255);
     doc.setDrawColor(...COLORS.tableBorder);
     doc.setLineWidth(0.3);
     roundedRect(doc, MARGIN, y, CONTENT_WIDTH, cardHeight, 3, 'FD');
@@ -214,6 +203,10 @@ const drawMetadata = (doc, header, startY) => {
 const drawTableHeader = (doc, y) => {
     doc.setFillColor(...COLORS.tableHeaderBg);
     roundedRect(doc, MARGIN, y, CONTENT_WIDTH, TABLE_HEADER_HEIGHT, 2, 'F');
+
+    // Accent line along the bottom edge of the header band
+    doc.setFillColor(...COLORS.accent);
+    doc.rect(MARGIN + 3, y + TABLE_HEADER_HEIGHT - 1, CONTENT_WIDTH - 6, 1, 'F');
 
     doc.setFont('Helvetica', 'bold');
     doc.setFontSize(9);
@@ -335,7 +328,7 @@ const drawTotal = (doc, total, afterTableY) => {
     const totalBoxX = MARGIN + CONTENT_WIDTH - totalBoxW;
 
     // Total background
-    doc.setFillColor(...COLORS.accent);
+    doc.setFillColor(...COLORS.totalBg);
     roundedRect(doc, totalBoxX, y, totalBoxW, totalBoxH, 3, 'F');
 
     // "TOTAL" label
@@ -345,6 +338,7 @@ const drawTotal = (doc, total, afterTableY) => {
     doc.text('TOTAL', totalBoxX + 6, y + 9.5);
 
     // Total value
+    doc.setTextColor(...COLORS.accent);
     doc.setFontSize(13);
     doc.text(formatPrice(total), totalBoxX + totalBoxW - 6, y + 9.5, { align: 'right' });
 
@@ -358,20 +352,15 @@ const drawFooter = (doc) => {
     const footerY = 275;
 
     // Divider line
-    doc.setDrawColor(...COLORS.divider);
-    doc.setLineWidth(0.3);
+    doc.setDrawColor(...COLORS.accent);
+    doc.setLineWidth(0.5);
     doc.line(MARGIN, footerY, MARGIN + CONTENT_WIDTH, footerY);
 
-    // Footer text
-    doc.setFont('Helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(...COLORS.footerText);
-    doc.text(
-        'Audio Gem — Calidad · Potencia · Estilo',
-        PAGE_WIDTH / 2,
-        footerY + 6,
-        { align: 'center' }
-    );
+    // Brand text (left)
+    doc.setFont('Helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...COLORS.textPrimary);
+    doc.text('Audio Gem — Calidad · Potencia · Estilo', MARGIN, footerY + 6);
 
     doc.setFontSize(7.5);
     doc.setTextColor(160, 165, 175);
@@ -398,8 +387,8 @@ export const buildBudgetPdf = async (payload) => {
     const { header, items } = payload;
     const doc = new jsPDF();
 
-    // Load the logo image
-    const logoData = await loadImageAsBase64(logoSrc);
+    // Load the header banner image
+    const bannerData = await loadImageAsBase64(bannerSrc);
 
     // Load product thumbnails in parallel; a failed image resolves to null
     // and leaves its cell empty instead of breaking the document.
@@ -410,8 +399,8 @@ export const buildBudgetPdf = async (payload) => {
         }))
     );
 
-    // 1. Header band with logo
-    const afterHeaderY = drawHeader(doc, header, logoData);
+    // 1. Header banner image
+    const afterHeaderY = drawHeader(doc, header, bannerData);
 
     // 2. Client / vehicle / validity metadata
     const afterMetaY = drawMetadata(doc, header, afterHeaderY);
