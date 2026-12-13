@@ -34,12 +34,12 @@ const DRAWERS = ([
         base_price: "25.000",
     },
     {
-        name: "2 6x9 y 2 tweeters",
+        name: "cajon 2 6x9 y 2 tweeters",
         price: "30.000",
         base_price: "20.000",
     },
     {
-        name: "2 6x9 y 2 drivers",
+        name: "cajon 2 6x9 y 2 drivers",
         price: "32.000",
         base_price: "22.000",
     },
@@ -59,13 +59,18 @@ const DRAWERS = ([
         base_price: "22.000",
     },
     {
+        name: "Cajon trio",
+        price: "47.000",
+        base_price: "32.000"
+    },
+    {
         name: "cajon de sub de 10 slot mdf simple",
         price: "37.000",
         base_price: "22.000",
     },
     {
         name: "cajon de sub de 12 slot mdf simple",
-        price: "38.000",
+        price: "43.000",
         base_price: "28.000",
     },
     {
@@ -89,13 +94,8 @@ const DRAWERS = ([
         base_price: "32.000",
     },
     {
-        name: "cajon de 15 trio, 1 driver y 1 tweeter",
-        price: "55.000",
-        base_price: "45.000",
-    },
-    {
         name: "cajon de 12 slot simple 80 lts",
-        price: "60.000",
+        price: "65.000",
         base_price: "50.000",
     },
     {
@@ -105,7 +105,7 @@ const DRAWERS = ([
     },
     {
         name: "cajon doble de 10 slot",
-        price: "60.000",
+        price: "65.000",
         base_price: "50.000",
     },
     {
@@ -120,7 +120,7 @@ const DRAWERS = ([
     },
     {
         name: "cajon doble de 12 slot chato",
-        price: "60.000",
+        price: "65.000",
         base_price: "50.000",
     }
 ]).map((drawer, index) => ({ ...drawer, id: index + 1 }))
