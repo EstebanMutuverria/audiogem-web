@@ -152,10 +152,11 @@ const ProductCard = ({ product }) => {
                 </div>
             </div>
 
-            {/* Vista ampliada de la imagen */}
+            {/* Vista ampliada del producto (imagen protagonista + información detallada) */}
             <ProductImageLightbox
                 src={image}
                 alt={name}
+                product={product}
                 isOpen={isImageOpen}
                 onClose={() => setIsImageOpen(false)}
             />
