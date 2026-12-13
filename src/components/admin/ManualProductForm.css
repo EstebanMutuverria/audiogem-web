@@ -1,0 +1,72 @@
+/* ManualProductForm.css */
+
+.manual-product {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--color-bg-border);
+}
+
+.manual-product__label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-muted);
+}
+
+.manual-product__row {
+    display: flex;
+    align-items: stretch;
+    gap: var(--spacing-3);
+    flex-wrap: wrap;
+}
+
+.manual-product__input {
+    flex: 1 1 160px;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-bg-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    padding: var(--spacing-2) var(--spacing-3);
+    transition: border-color var(--transition-fast);
+    box-sizing: border-box;
+}
+
+.manual-product__input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.manual-product__input--price {
+    flex: 0 1 120px;
+    max-width: 120px;
+    text-align: right;
+}
+
+.manual-product__add {
+    flex-shrink: 0;
+    padding: var(--spacing-2) var(--spacing-4);
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.manual-product__add:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.manual-product__error {
+    font-size: var(--text-sm);
+    color: var(--color-error);
+    margin: 0;
+    line-height: 1.4;
+}
