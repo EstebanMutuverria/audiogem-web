@@ -3,7 +3,7 @@
  * Página de catálogo informativo con filtrado por categoría y búsqueda en tiempo real.
  */
 
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { FiSearch, FiX } from 'react-icons/fi';
 import { ALL_PRODUCTS } from '../../services/products-all.js';
 import { CATEGORIES } from '../../services/products-categories.js';
@@ -29,6 +29,9 @@ const ProductsPage = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
     const catalogRef = useRef(null);
+    // Scroll pendiente post-render: al ir a la última página el grid se
+    // achica y un scrollIntoView previo al commit se cancela solo.
+    const pendingScrollRef = useRef(false);
     const { isAdmin } = useAdmin();
 
     // Filtrar categorías visibles: Cajones solo para admin
@@ -86,10 +89,18 @@ const ProductsPage = () => {
         return filteredProducts.slice(start, start + PRODUCTS_PER_PAGE);
     }, [activePage, filteredProducts]);
 
+    // Scroll to the catalog top AFTER the new page renders (layout stable),
+    // so the shrink on the last page can't cancel the smooth scroll.
+    useEffect(() => {
+        if (!pendingScrollRef.current) return;
+        pendingScrollRef.current = false;
+        catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, [activePage]);
+
     const handlePageChange = (page) => {
         if (page < 1 || page > totalPages || page === activePage) return;
+        pendingScrollRef.current = true;
         setCurrentPage(page);
-        catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     const handleCategoryChange = (category) => {
