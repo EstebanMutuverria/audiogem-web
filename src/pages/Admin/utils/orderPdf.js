@@ -9,12 +9,13 @@
  *    cantidades: los precios y totales quedan fuera del PDF a propósito
  *  – Footer with branding
  *
- * Todos los helpers son privados y están duplicados a propósito:
- * no se importa nada de budgetPdf para mantener ambos generadores
- * independientes.
+ * Helpers de dibujo son privados y están duplicados a propósito para
+ * mantener ambos generadores independientes; solo el encoder de imágenes
+ * (pdfImage.js) se comparte con budgetPdf.
  */
 
 import { jsPDF } from 'jspdf';
+import { loadImageAsDataUrl } from './pdfImage';
 import bannerSrc from '../../../assets/imagenes-audiogem/pdf-banner.png';
 
 /* ─── Layout constants ────────────────────────────────────────── */
@@ -24,6 +25,12 @@ const CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2;
 // Cropped brand banner (pdf-banner.png, logo band only): 2048x351 px
 const BANNER_ASPECT = 2048 / 351;
 const HEADER_BAND_H = PAGE_WIDTH / BANNER_ASPECT;
+
+/* ─── Image embedding constants ───────────────────────────────── */
+// Images are embedded downscaled and JPEG-compressed so the PDF stays
+// light: ~200 DPI for the full-bleed banner is indistinguishable in print.
+const BANNER_MAX_WIDTH = 1600;
+const BANNER_QUALITY = 0.8;
 
 /* ─── Color palette ───────────────────────────────────────────── */
 const COLORS = {
@@ -72,30 +79,6 @@ const sanitizeFilename = (name) => {
 };
 
 /**
- * Load an image from URL/import and return a base64 data URL.
- */
-const loadImageAsBase64 = (src) =>
-    new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = img.naturalWidth;
-                canvas.height = img.naturalHeight;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0);
-                resolve(canvas.toDataURL('image/png'));
-            } catch {
-                // CORS-tainted image: skip it instead of hanging the PDF.
-                resolve(null);
-            }
-        };
-        img.onerror = () => resolve(null);
-        img.src = src;
-    });
-
-/**
  * Draw rounded rectangle.
  */
 const roundedRect = (doc, x, y, w, h, r, style = 'F') => {
@@ -111,7 +94,7 @@ const roundedRect = (doc, x, y, w, h, r, style = 'F') => {
  */
 const drawHeader = (doc, header, bannerData) => {
     if (bannerData) {
-        doc.addImage(bannerData, 'PNG', 0, 0, PAGE_WIDTH, HEADER_BAND_H);
+        doc.addImage(bannerData, 'JPEG', 0, 0, PAGE_WIDTH, HEADER_BAND_H);
     } else {
         // Fallback dark band if the banner image fails to load
         doc.setFillColor(...COLORS.headerBg);
@@ -284,10 +267,14 @@ const drawFooter = (doc) => {
  */
 export const buildOrderPdf = async (payload) => {
     const { header, items } = payload;
-    const doc = new jsPDF();
+    const doc = new jsPDF({ compress: true });
 
-    // Load the header banner image
-    const bannerData = await loadImageAsBase64(bannerSrc);
+    // Load the header banner image (downscaled + JPEG to keep the PDF light)
+    const bannerData = await loadImageAsDataUrl(bannerSrc, {
+        maxWidth: BANNER_MAX_WIDTH,
+        maxHeight: BANNER_MAX_WIDTH,
+        quality: BANNER_QUALITY,
+    });
 
     // 1. Header banner image
     const afterHeaderY = drawHeader(doc, header, bannerData);

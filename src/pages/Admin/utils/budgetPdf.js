@@ -14,6 +14,7 @@
 
 import { jsPDF } from 'jspdf';
 import { formatPrice } from '../../../utils/price';
+import { loadImageAsDataUrl } from './pdfImage';
 import bannerSrc from '../../../assets/imagenes-audiogem/pdf-banner.png';
 
 /* ─── Layout constants ────────────────────────────────────────── */
@@ -24,6 +25,15 @@ const CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2;
 // Cropped brand banner (pdf-banner.png, logo band only): 2048x351 px
 const BANNER_ASPECT = 2048 / 351;
 const HEADER_BAND_H = PAGE_WIDTH / BANNER_ASPECT;
+
+/* ─── Image embedding constants ───────────────────────────────── */
+// Images are embedded downscaled and JPEG-compressed so the PDF stays
+// light: ~200 DPI for the full-bleed banner and ~270 DPI for 12 mm
+// thumbnails, which is indistinguishable in print.
+const BANNER_MAX_WIDTH = 1600;
+const BANNER_QUALITY = 0.8;
+const THUMB_MAX_SIZE = 128;
+const THUMB_QUALITY = 0.78;
 
 /* ─── Color palette ───────────────────────────────────────────── */
 const COLORS = {
@@ -85,30 +95,6 @@ export const sanitizeFilename = (name) => {
 };
 
 /**
- * Load an image from URL/import and return a base64 data URL.
- */
-const loadImageAsBase64 = (src) =>
-    new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = img.naturalWidth;
-                canvas.height = img.naturalHeight;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0);
-                resolve(canvas.toDataURL('image/png'));
-            } catch {
-                // CORS-tainted image: skip it instead of hanging the PDF.
-                resolve(null);
-            }
-        };
-        img.onerror = () => resolve(null);
-        img.src = src;
-    });
-
-/**
  * Draw rounded rectangle.
  */
 const roundedRect = (doc, x, y, w, h, r, style = 'F') => {
@@ -124,7 +110,7 @@ const roundedRect = (doc, x, y, w, h, r, style = 'F') => {
  */
 const drawHeader = (doc, header, bannerData) => {
     if (bannerData) {
-        doc.addImage(bannerData, 'PNG', 0, 0, PAGE_WIDTH, HEADER_BAND_H);
+        doc.addImage(bannerData, 'JPEG', 0, 0, PAGE_WIDTH, HEADER_BAND_H);
     } else {
         // Fallback dark band if the banner image fails to load
         doc.setFillColor(...COLORS.headerBg);
@@ -274,7 +260,7 @@ const drawTable = (doc, items, startY) => {
         if (item.imageData) {
             doc.addImage(
                 item.imageData,
-                'PNG',
+                'JPEG',
                 imgCol.x + (imgCol.width - IMG_SIZE) / 2,
                 y + (rowHeight - IMG_SIZE) / 2,
                 IMG_SIZE,
@@ -385,17 +371,28 @@ const drawFooter = (doc) => {
  */
 export const buildBudgetPdf = async (payload) => {
     const { header, items } = payload;
-    const doc = new jsPDF();
+    const doc = new jsPDF({ compress: true });
 
-    // Load the header banner image
-    const bannerData = await loadImageAsBase64(bannerSrc);
+    // Load the header banner image (downscaled + JPEG to keep the PDF light)
+    const bannerData = await loadImageAsDataUrl(bannerSrc, {
+        maxWidth: BANNER_MAX_WIDTH,
+        maxHeight: BANNER_MAX_WIDTH,
+        quality: BANNER_QUALITY,
+    });
 
     // Load product thumbnails in parallel; a failed image resolves to null
-    // and leaves its cell empty instead of breaking the document.
+    // and leaves its cell empty instead of breaking the document. The shared
+    // cache reuses data URLs when a product repeats across budgets.
     const itemsWithImages = await Promise.all(
         items.map(async (item) => ({
             ...item,
-            imageData: item.image ? await loadImageAsBase64(item.image) : null,
+            imageData: item.image
+                ? await loadImageAsDataUrl(item.image, {
+                      maxWidth: THUMB_MAX_SIZE,
+                      maxHeight: THUMB_MAX_SIZE,
+                      quality: THUMB_QUALITY,
+                  })
+                : null,
         }))
     );
 
