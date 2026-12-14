@@ -1488,11 +1488,11 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Medio de 8 pulgadas Jahro',
+        name: 'Medio de 8" Jahro',
         category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.JAHRO,
         image: medios_de_8_jahro,
-        description: 'Medio de 8 pulgadas marca Jahro',
+        description: 'Medio de 8" marca Jahro 70W RMS',
         badge: null,
         price: '$32.000',
         base_price: '$20.000',
@@ -1636,7 +1636,7 @@ export const ALL_PRODUCTS = ([
         category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.JAHRO,
         image: medios_de_6_jahro,
-        description: 'Medio de 6" marca Jahro',
+        description: 'Medio de 6" Jahro 50W RMS',
         badge: null,
         price: '$27.000',
         base_price: '$17.000',
