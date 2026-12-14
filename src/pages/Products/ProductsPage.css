@@ -187,6 +187,20 @@
 }
 
 /* ── Catalog anchor (scroll target after page change) ────────── */
+/* ── Filters (category + brand dropdowns) ────────────────────── */
+.products-page__filters {
+    display: flex;
+    gap: var(--spacing-4);
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+}
+
+@media (max-width: 640px) {
+    .products-page__filters {
+        flex-direction: column;
+    }
+}
+
 .products-page__catalog {
     scroll-margin-top: calc(var(--navbar-height) + var(--spacing-4));
 }

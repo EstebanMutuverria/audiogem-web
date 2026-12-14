@@ -10,7 +10,7 @@ import { CATEGORIES } from '../../services/products-categories.js';
 import CATEGORY_NAMES from '../../constants/category_names.js';
 import { useAdmin } from '../../context/AdminContext';
 import Pagination from '../../components/ui/Pagination';
-import CategoryFilter from './views/CategoryFilter/CategoryFilter';
+import FilterSelect from './views/FilterSelect/FilterSelect';
 import ProductCatalog from './views/ProductCatalog/ProductCatalog';
 import './ProductsPage.css';
 
@@ -28,6 +28,7 @@ const ProductsPage = () => {
     const [activeCategory, setActiveCategory] = useState(ALL_FILTER);
     const [searchQuery, setSearchQuery] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
+    const [activeBrand, setActiveBrand] = useState(ALL_FILTER);
     const catalogRef = useRef(null);
     // Scroll pendiente post-render: al ir a la última página el grid se
     // achica y un scrollIntoView previo al commit se cancela solo.
@@ -51,14 +52,50 @@ const ProductsPage = () => {
         ? activeCategory
         : ALL_FILTER;
 
-    // Productos base filtrados por categoría activa (solo los publicados)
+    // Productos publicados y visibles (base de conteos y filtros)
+    const publishedProducts = useMemo(
+        () => adminVisibleProducts.filter(p => p.state === true),
+        [adminVisibleProducts]
+    );
+
+    // Opciones de los dropdowns con conteo de productos publicados
+    const categoryOptions = useMemo(
+        () => [
+            { value: ALL_FILTER, label: 'Todas las categorías', count: publishedProducts.length },
+            ...visibleCategories.map(cat => ({
+                value: cat.id,
+                label: cat.label,
+                count: publishedProducts.filter(p => p.category === cat.id).length,
+            })),
+        ],
+        [publishedProducts, visibleCategories]
+    );
+
+    const brandOptions = useMemo(() => {
+        const counts = new Map();
+        publishedProducts.forEach(product => {
+            if (!product.brand) return;
+            counts.set(product.brand, (counts.get(product.brand) ?? 0) + 1);
+        });
+        const brands = [...counts.entries()]
+            .map(([brand, count]) => ({ value: brand, label: brand, count }))
+            .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+        return [
+            { value: ALL_FILTER, label: 'Todas las marcas', count: publishedProducts.length },
+            ...brands,
+        ];
+    }, [publishedProducts]);
+
+    // Productos base filtrados por categoría y marca activas (solo los publicados)
     const baseFilteredProducts = useMemo(() => {
         const byCategory = effectiveCategory === ALL_FILTER
-            ? adminVisibleProducts
-            : adminVisibleProducts.filter(p => p.category === effectiveCategory);
+            ? publishedProducts
+            : publishedProducts.filter(p => p.category === effectiveCategory);
 
-        return byCategory.filter(p => p.state === true);
-    }, [effectiveCategory, adminVisibleProducts]);
+        return activeBrand === ALL_FILTER
+            ? byCategory
+            : byCategory.filter(p => p.brand === activeBrand);
+    }, [effectiveCategory, activeBrand, publishedProducts]);
 
     // Búsqueda en tiempo real por nombre, descripción y categoría
     const filteredProducts = useMemo(() => {
@@ -107,6 +144,21 @@ const ProductsPage = () => {
         setActiveCategory(category);
         setCurrentPage(1);
     };
+
+    const handleBrandChange = (brand) => {
+        setActiveBrand(brand);
+        setCurrentPage(1);
+    };
+
+    const handleClearFilters = () => {
+        setActiveCategory(ALL_FILTER);
+        setActiveBrand(ALL_FILTER);
+        setSearchQuery('');
+        setCurrentPage(1);
+    };
+
+    const hasActiveFilters =
+        effectiveCategory !== ALL_FILTER || activeBrand !== ALL_FILTER || searchQuery.trim() !== '';
 
     const handleSearchChange = (e) => {
         setSearchQuery(e.target.value);
@@ -162,15 +214,28 @@ const ProductsPage = () => {
                 )}
             </div>
 
-            <CategoryFilter
-                activeCategory={effectiveCategory}
-                onCategoryChange={handleCategoryChange}
-                categories={visibleCategories}
-                allFilterValue={ALL_FILTER}
-            />
+            <div className="products-page__filters">
+                <FilterSelect
+                    id="category-filter"
+                    label="Categoría"
+                    value={effectiveCategory}
+                    onChange={handleCategoryChange}
+                    options={categoryOptions}
+                />
+                <FilterSelect
+                    id="brand-filter"
+                    label="Marca"
+                    value={activeBrand}
+                    onChange={handleBrandChange}
+                    options={brandOptions}
+                />
+            </div>
 
             <div ref={catalogRef} className="products-page__catalog">
-                <ProductCatalog products={paginatedProducts} />
+                <ProductCatalog
+                    products={paginatedProducts}
+                    onClearFilters={hasActiveFilters ? handleClearFilters : undefined}
+                />
             </div>
 
             {totalPages > 1 && (
