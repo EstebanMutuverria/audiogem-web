@@ -7,7 +7,6 @@
 import { useState } from 'react';
 import { FiEye, FiEyeOff, FiMaximize2 } from 'react-icons/fi';
 import './ProductCard.css';
-import StarBorder from '../animations/StarBorder';
 import ProductImageLightbox from './ProductImageLightbox';
 import { useAdmin } from '../../context/AdminContext';
 import { useCart } from '../../context/CartContext';
@@ -124,19 +123,15 @@ const ProductCard = ({ product }) => {
                     {
                         isNotCajones &&
                         <div className="product-card__actions">
-                            <StarBorder
-                                as="a"
+                            <a
                                 href={whatsappUrl}
                                 className="product-card__action"
-                                color="#4895ef"
-                                speed="3s"
-                                thickness={1}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Consultar por ${name} vía WhatsApp`}
                             >
                                 <span className="product-card__action-inner">Consultar</span>
-                            </StarBorder>
+                            </a>
 
                             <button
                                 type="button"

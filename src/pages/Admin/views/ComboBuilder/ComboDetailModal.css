@@ -9,8 +9,8 @@
     align-items: center;
     justify-content: center;
     background: rgba(7, 9, 13, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     padding: var(--spacing-6);
 }
 

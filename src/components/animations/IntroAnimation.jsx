@@ -1,34 +1,53 @@
 import React, { useState, useEffect } from 'react';
 import './IntroAnimation.css';
 
+const INTRO_SEEN_KEY = 'audiogem-intro-seen';
+
+const shouldShowIntro = () => {
+    try {
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+        return !window.sessionStorage.getItem(INTRO_SEEN_KEY);
+    } catch {
+        return true;
+    }
+};
+
 const IntroAnimation = () => {
-    const [isVisible, setIsVisible] = useState(true);
+    const [isVisible, setIsVisible] = useState(shouldShowIntro);
     const [isExiting, setIsExiting] = useState(false);
 
     useEffect(() => {
+        if (!isVisible) return;
+
+        try {
+            window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+        } catch {
+            // sessionStorage unavailable: just show the intro this load.
+        }
+
         // Bloquear scroll al iniciar
         document.body.style.overflow = 'hidden';
 
         // Duración total de la animación antes de empezar a salir
         const timer = setTimeout(() => {
             setIsExiting(true);
-            
+
             // Tiempo para que termine la animación de salida (fade out)
             const exitTimer = setTimeout(() => {
                 setIsVisible(false);
                 // Desbloquear scroll al terminar
                 document.body.style.overflow = 'auto';
-            }, 800);
+            }, 600);
 
             return () => clearTimeout(exitTimer);
-        }, 3000);
+        }, 1400);
 
         return () => {
             clearTimeout(timer);
             // Asegurarse de desbloquear si se desmonta prematuramente
             document.body.style.overflow = 'auto';
         };
-    }, []);
+    }, [isVisible]);
 
     if (!isVisible) return null;
 

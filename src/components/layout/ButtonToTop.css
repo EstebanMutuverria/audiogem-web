@@ -8,9 +8,7 @@
     height: 44px;
     border-radius: var(--radius-full);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(15, 15, 20, 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(15, 15, 20, 0.85);
     color: var(--color-text);
     cursor: pointer;
     display: flex;

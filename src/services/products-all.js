@@ -2661,7 +2661,7 @@ export const ALL_PRODUCTS = ([
         brand: null,
         image: rackera_2_6x9_pervoi_2_driver_jahro_n25,
         description: 'Rackera 2 6x9 Pervoi de 1000W MAX - 150 RMS y 2 Driver Jahro N25 de 150W MAX - 30 RMS',
-        badge: null,
+        badge: BADGE_NAMES.OUT_OF_STOCK,
         price: '$120.000',
         base_price: '$80.000',
         state: true,

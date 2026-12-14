@@ -25,7 +25,9 @@ const ElectricBorder = ({
     const timeRef = useRef(0);
     const lastFrameTimeRef = useRef(0);
 
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+        () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    );
 
     // Optimizamos las funciones de ruido con useCallback
     const random = useCallback((x) => {
@@ -143,7 +145,6 @@ const ElectricBorder = ({
     useEffect(() => {
         const mql = window.matchMedia?.('(prefers-reduced-motion: reduce)');
         if (!mql) return;
-        setPrefersReducedMotion(mql.matches);
         const handler = (e) => setPrefersReducedMotion(e.matches);
         mql.addEventListener?.('change', handler) ?? mql.addListener?.(handler);
         return () => mql.removeEventListener?.('change', handler) ?? mql.removeListener?.(handler);
@@ -213,10 +214,20 @@ const ElectricBorder = ({
 
         let { width, height } = updateSize();
 
+        // Cap the loop at ~30fps: the border noise doesn't need 60+ draws/s
+        const FRAME_MS = 1000 / 30;
+        let lastDrawnTime = 0;
+
         const drawElectricBorder = (currentTime) => {
             if (!canvas || !ctx) return;
 
-            const deltaTime = (currentTime - lastFrameTimeRef.current) / 1000;
+            animationRef.current = requestAnimationFrame(drawElectricBorder);
+            if (currentTime - lastDrawnTime < FRAME_MS) return;
+            lastDrawnTime = currentTime;
+
+            const deltaTime = lastFrameTimeRef.current
+                ? (currentTime - lastFrameTimeRef.current) / 1000
+                : 0;
             timeRef.current += deltaTime * speed;
             lastFrameTimeRef.current = currentTime;
 
@@ -285,8 +296,6 @@ const ElectricBorder = ({
 
             ctx.closePath();
             ctx.stroke();
-
-            animationRef.current = requestAnimationFrame(drawElectricBorder);
         };
 
         // Throttled resize observer — recalculate at most once per 300ms
@@ -302,28 +311,42 @@ const ElectricBorder = ({
         });
         resizeObserver.observe(container);
 
-        // Pause animation when tab is not visible
-        const handleVisibilityChange = () => {
-            if (document.hidden) {
-                if (animationRef.current) {
-                    cancelAnimationFrame(animationRef.current);
-                    animationRef.current = null;
-                }
-            } else {
-                lastFrameTimeRef.current = 0;
-                animationRef.current = requestAnimationFrame(drawElectricBorder);
+        // Run the loop only while the card is on screen and the tab is visible
+        let inViewport = true;
+        const startLoop = () => {
+            if (animationRef.current || document.hidden || !inViewport) return;
+            animationRef.current = requestAnimationFrame(drawElectricBorder);
+        };
+        const stopLoop = () => {
+            if (animationRef.current) {
+                cancelAnimationFrame(animationRef.current);
+                animationRef.current = null;
             }
+        };
+
+        const handleVisibilityChange = () => {
+            if (document.hidden) stopLoop();
+            else startLoop();
         };
         document.addEventListener('visibilitychange', handleVisibilityChange);
 
-        animationRef.current = requestAnimationFrame(drawElectricBorder);
+        const intersectionObserver = new IntersectionObserver(
+            (entries) => {
+                inViewport = entries[0]?.isIntersecting ?? true;
+                if (inViewport) startLoop();
+                else stopLoop();
+            },
+            { threshold: 0.05 }
+        );
+        intersectionObserver.observe(container);
+
+        startLoop();
 
         return () => {
-            if (animationRef.current) {
-                cancelAnimationFrame(animationRef.current);
-            }
+            stopLoop();
             if (resizeTimer) clearTimeout(resizeTimer);
             resizeObserver.disconnect();
+            intersectionObserver.disconnect();
             document.removeEventListener('visibilitychange', handleVisibilityChange);
         };
     }, [color, speed, chaos, borderRadius, prefersReducedMotion, octavedNoise, getRoundedRectPoint]);

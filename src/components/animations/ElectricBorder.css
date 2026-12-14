@@ -70,7 +70,7 @@
 .eb-background-glow {
     z-index: -1;
     transform: scale(1.1);
-    filter: blur(32px);
+    filter: blur(16px);
     opacity: 0.15;
     background: linear-gradient(-30deg, var(--electric-light-color), transparent, var(--electric-border-color));
 }

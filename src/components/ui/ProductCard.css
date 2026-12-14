@@ -77,8 +77,6 @@
     color: var(--color-white);
     font-size: 15px;
     cursor: pointer;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
     opacity: 0;
     transition:
         opacity var(--transition-base),
@@ -309,8 +307,7 @@
     font-size: var(--text-xs);
     font-weight: var(--font-weight-semibold);
     color: var(--color-primary-light);
-    background: rgba(72, 149, 239, 0.08);
-    backdrop-filter: blur(8px);
+    background: rgba(72, 149, 239, 0.14);
     border: 1px solid rgba(72, 149, 239, 0.15);
     border-radius: var(--radius-full);
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
