@@ -225,7 +225,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver Blauline BD-200 fenólico 200W MAX',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.BLAULINE,
         image: driver_blauline_bd_200,
         description: 'Driver Blauline BD-200 70W RMS fenólico',
@@ -289,7 +289,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medio de 8" infinity Tech IN-836 250W RMS (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.INFINITY_TECH,
         image: medio_de_8_bala_infinity_tech_250_rms,
         description: 'Medio de 8" infinity Tech IN-836 250W RMS punta bala',
@@ -305,7 +305,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medio AudioPipe de 6" APMB-620PM 250W MAX',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.AUDIOPIPE,
         image: medio_de_6_audiopipe_apmb_620pm,
         description: 'Medio AudioPipe de 6" APMB-620PM 250W MAX - 125W RMS',
@@ -497,7 +497,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Super Tweeter Bala Fiamon',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.FIAMON,
         image: super_tweeter_bala_fiamon,
         description: 'Super Tweeter Bala Fiamon 100W RMS',
@@ -577,7 +577,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios de 6.5" Infinity Tech 300W MAX (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: null,
         image: medios_de_6_infinity_tech,
         description: 'Medios de 6.5" infinity Tech 300W MAX - 100W RMS',
@@ -593,7 +593,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medio de 6" Blauline 150W MAX',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: null,
         image: medio_de_6_blauline,
         description: 'Medio/Woofer de 6" Blauline 150W MAX BW-615',
@@ -609,7 +609,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios Pervoi de 6.5" punta bala CTC-6564A (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: null,
         image: medio_de_6_bala_pervoi_ctc6564a,
         description: 'Medios Pervoi de 6.5" punta bala 80W RMS CTC-6564A',
@@ -689,7 +689,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeter Pervoi bala CTC-30G ',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.PERVOI,
         image: tweeter_pervoi_ctc30g,
         description: 'Tweeter Pervoi bala CTC-30G 800W MAX 60W RMS',
@@ -833,7 +833,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver Blauline BD50 50W MAX',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.BLAULINE,
         image: driver_blauline_bd_50,
         description: 'Driver Blauline BD 50W MAX piezo',
@@ -929,7 +929,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeters Blauline BT150 (El par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.BLAULINE,
         image: tweeter_blauline_bt150,
         description: 'Tweeters Blauline BT150 100W MAX',
@@ -945,7 +945,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Super Tweeter Bomber Detoner Piezo',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.BOMBER,
         image: super_tweeter_bomber_detoner_piezo,
         description: 'Super Tweeter Bomber Detoner Piezo electrico 150W MAX',
@@ -977,7 +977,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios de 6.5" pervoi punta bala CTC-6566A (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.PERVOI,
         image: medio_de_6_bala_pervoi_ctc6566a,
         description: 'Medios de 6.5" pervoi punta bala CTC-6566A 80W RMS',
@@ -993,7 +993,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios 6x9 Pervoi CTC6981 (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.PERVOI,
         image: parlantes_6x9_pervoi_ctc6981,
         description: 'Medios 6x9 Pervoi CTC6981 95W RMS',
@@ -1137,7 +1137,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medio de 6" AudioPipe APMB-616PM 100W MAX',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.AUDIOPIPE,
         image: medio_de_6_audiopipe_apmb_616pm,
         description: 'Medio de 6" AudioPipe APMB-616PM 100W MAX 50W RMS',
@@ -1153,7 +1153,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Super Tweeter Bomber STB350',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.BOMBER,
         image: super_tweeter_bomber_stb350,
         description: 'Super Tweeter Bomber STB350 100W RMS',
@@ -1233,7 +1233,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeter JBL ST400 Trio',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.JBL,
         image: tweeter_jbl_st400_trio,
         description: 'Tweeter JBL ST400 Trio de 200w rms',
@@ -1249,7 +1249,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver JBL D250-X',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.JBL,
         image: driver_jbl_250,
         description: 'Driver JBL D250-X',
@@ -1393,7 +1393,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Super Tweeter Blauline BT-304',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.BLAULINE,
         image: super_tweeter_blauline,
         description: 'Super Tweeter Blauline 1.8 Super Bullet',
@@ -1489,7 +1489,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medio de 8 pulgadas Jahro',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.JAHRO,
         image: medios_de_8_jahro,
         description: 'Medio de 8 pulgadas marca Jahro',
@@ -1633,7 +1633,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medio de 6" Jahro',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.JAHRO,
         image: medios_de_6_jahro,
         description: 'Medio de 6" marca Jahro',
@@ -1649,7 +1649,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver Jahro 5041',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.JAHRO,
         image: driver_jahro_5041,
         description: 'Driver Jahro 5041 de 150 watts',
@@ -1665,7 +1665,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver JBL Trio',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.JBL,
         image: driver_jbl_trio,
         description: 'Driver JBL D250 Trio de 200w rms',
@@ -1713,7 +1713,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeter JBL ST200',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.JBL,
         image: tweeter_jbl_st200,
         description: 'Tweeter JBL ST200 de 100w rms',
@@ -1761,7 +1761,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver Jahro 5042 200w MAX',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.JAHRO,
         image: driver_jahro_5042,
         description: 'Driver Jahro 5042 250 watts max 40w Rms',
@@ -2001,7 +2001,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeter Bala DS18 Pro TWX2 (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.DS18,
         image: tweeter_bala_ds18_pro_twx2,
         description: 'Tweeter Bala DS18 Pro TWX2 de 3.78 pulgadas',
@@ -2017,7 +2017,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios de 8 pulgadas AudioPipe (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.AUDIOPIPE,
         image: medios_de_8_pulgadas_ap,
         description: 'Medios de 8 pulgadas AudioPipe de 300Watts MAX',
@@ -2033,7 +2033,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios de 8 pulgadas Wild Sound (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.WILD_SOUND,
         image: medios_de_8_pulgadas_wild_sound,
         description: 'Medios de 8 pulgadas Wild Sound de 150Watts MAX',
@@ -2097,7 +2097,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeter Jahro YP307 250W Piezo',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.JAHRO,
         image: tweeter_jahro_yp307,
         description: 'Tweeter Jahro YP-307 Piezoeléctrico',
@@ -2241,7 +2241,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medio Pervoi de 6.5 pulgadas punta bala CTC-605A 600W MAX',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.PERVOI,
         image: medio_de_6_bala_pervoi,
         description: 'Medio Pervoi de 6.5 pulgadas punta bala 600W MAX - 180W RMS',
@@ -2257,7 +2257,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios de 8 pulgadas Infinity Tech AK-800 600W MAX (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.INFINITY_TECH,
         image: medios_de_8_infinity_tech,
         description: 'Medios de 8 pulgadas - 20cm Infinity Tech AK-800 600W MAX 150W RMS - Sensibilidad 96dB',
@@ -2353,7 +2353,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios Pervoi de 6.5 pulgadas 450 Watts CTC-6568A (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.PERVOI,
         image: medios_de_6_pulgadas_y_media_pervoi_450_watts,
         description: 'Medios Pervoi de 6.5 pulgadas 450 Watts MAX - 150W RMS',
@@ -2417,7 +2417,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Super Tweeter Jahro',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.JAHRO,
         image: super_tweeters_jahro,
         description: 'Super Tweeter Jahro 70W RMS',
@@ -2481,7 +2481,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver Jahro N25',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.JAHRO,
         image: driver_jahro_n25,
         description: 'Driver Jahro N25 150W MAX',
@@ -2545,7 +2545,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver Bomber DB-200 X',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.BOMBER,
         image: driver_bomber_db200,
         description: 'Driver Bomber DB-200 X 100W RMS',
@@ -2705,7 +2705,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver Spyder DRV 200 (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.SPYDER,
         image: driver_spyder_drv200,
         description: 'Driver Spyder DRV 200 100W RMS Fenólico',
@@ -2769,7 +2769,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medio de 6,5 pulgadas Pervoi Bala CTC-603A',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.PERVOI,
         image: medio_de_6_pulgadas_y_media_pervoi_bala_ctc_603a,
         description: 'Medio de 6,5 pulgadas Pervoi Bala 250W RMS',
@@ -2817,7 +2817,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios Pervoi 6,5" CTC-1682 (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.PERVOI,
         image: parlantes_pervoi_6_pulgadas_y_media_ctc_1682,
         description: 'Medios Pervoi 6,5" 105W RMS',
@@ -2849,7 +2849,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Super Tweeter Spyder STW 200 (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.SPYDER,
         image: super_tweeter_spyder_stw_200,
         description: 'Super Tweeter Spyder STW 200 100W RMS',
@@ -2897,7 +2897,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Super Tweeter Bala Mingyuan CTC-24AG (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.MINGYUAN,
         image: tweeter_bala_mingyuan_ctc_24ag,
         description: 'Super Tweeter Bala Mingyuan CTC-24AG 80W RMS',
@@ -2913,7 +2913,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Super Tweeter Bala Pervoi CTC-33AG (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.PERVOI,
         image: tweeter_bala_pervoi_ctc_33ag,
         description: 'Supertweeter Bala Pervoi CTC-33AG 80W RMS',
@@ -3040,7 +3040,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeters Pervoi 300W MAX CTC-14G (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.PERVOI,
         image: tweeter_pervoi_300w_ctc_14g,
         description: 'Tweeters Pervoi 300W MAX CTC-14G 35W RMS',
@@ -3056,7 +3056,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeters Pervoi Bala 380W MAX CTC_18AG (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.PERVOI,
         image: tweeter_pervoi_bala_ctc_18ag,
         description: 'Tweeters Pervoi Bala 380W MAX CTC_18AG 100W RMS',
@@ -3072,7 +3072,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeters Pervoi 120W MAX CTC_584G (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.PERVOI,
         image: tweeter_pervoi_ctc_584g,
         description: 'Tweeters Pervoi 120W MAX CTC_584G ',
@@ -3120,7 +3120,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Medios de 6,5 pulgadas Pervoi CTC_1681 (el par)',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.PERVOI,
         image: medios_de_6_pulgadas_y_media_pervoi_ctc_1681,
         description: 'Medios de 6,5 pulgadas Pervoi 105W RMS CTC_1681',
@@ -3136,7 +3136,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Driver Blauline BD-100 100W MAX',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.DRIVERS,
         brand: BRAND_NAMES.BLAULINE,
         image: driver_blauline_bd_100,
         description: 'Driver Blauline fenólico BD-100 100W MAX - 40W RMS',
@@ -3168,7 +3168,7 @@ export const ALL_PRODUCTS = ([
     },
     {
         name: 'Tweeter Blauline BTW-2001 150W MAX Piezo',
-        category: CATEGORY_NAMES.COMPONENTES,
+        category: CATEGORY_NAMES.TWEETERS,
         brand: BRAND_NAMES.BLAULINE,
         image: tweeter_blauline_btw_2001_piezo,
         description: 'Tweeter Blauline BTW-2001 Piezo eléctrico',

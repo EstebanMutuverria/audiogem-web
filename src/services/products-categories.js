@@ -52,11 +52,25 @@ export const CATEGORIES = [
         color: '#4cc9f0',
     },
     {
-        id: CATEGORY_NAMES.COMPONENTES,
-        label: 'Drivers/Tweeters/Medios',
-        description: 'Drivers, Tweeters y Medios para un sonido de alta calidad.',
+        id: CATEGORY_NAMES.DRIVERS,
+        label: 'Drivers',
+        description: 'Drivers de alta frecuencia para una reproducción nítida y potente.',
         icon: icon_categories,
         color: '#4cc953',
+    },
+    {
+        id: CATEGORY_NAMES.MEDIOS,
+        label: 'Medios',
+        description: 'Medios de 6", 6.5" y 8" con presencia y detalle en cada rango.',
+        icon: icon_categories,
+        color: '#38bdf8',
+    },
+    {
+        id: CATEGORY_NAMES.TWEETERS,
+        label: 'Tweeters',
+        description: 'Tweeters y súper tweeters para agudos brillantes y definidos.',
+        icon: icon_categories,
+        color: '#f72585',
     },
     {
         id: CATEGORY_NAMES.CAJONES,

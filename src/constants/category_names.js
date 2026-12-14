@@ -5,7 +5,9 @@ const CATEGORY_NAMES = {
     POTENCIAS: 'potencias',
     ACCESORIOS: 'accesorios',
     RACKERAS: 'rackeras',
-    COMPONENTES: 'componentes',
+    DRIVERS: 'drivers',
+    MEDIOS: 'medios',
+    TWEETERS: 'tweeters',
     CAJONES: 'cajones',
 };
 
