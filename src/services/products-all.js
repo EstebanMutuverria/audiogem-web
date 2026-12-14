@@ -850,7 +850,7 @@ export const ALL_PRODUCTS = ([
     {
         name: 'Rackera 2 medios de 6.5" Pervoi CTC6566A y 2 tweeter Blauline',
         category: CATEGORY_NAMES.RACKERAS,
-        brand: BRAND_NAMES.PERVOI,
+        brand: null,
         image: rackera_2_medios_pervoi_ctc6566a_2_tweeter_piezo,
         description: '2 medios de 6.5" 80W RMS Pervoi CTC6566A y 2 tweeter Blauline 150W MAX',
         badge: BADGE_NAMES.OUT_OF_STOCK,
@@ -866,7 +866,7 @@ export const ALL_PRODUCTS = ([
     {
         name: 'Rackera 2 medios de 6.5" Pervoi CTC6566A 2 drivers Jahro N25',
         category: CATEGORY_NAMES.RACKERAS,
-        brand: BRAND_NAMES.PERVOI,
+        brand: null,
         image: rackera_2_medios_pervoi_ctc6566a_2_drivers,
         description: '2 medios de 6.5" 80W RMS Pervoi CTC6566A 2 drivers Jahro N25 30W RMS',
         badge: BADGE_NAMES.OUT_OF_STOCK,
@@ -882,7 +882,7 @@ export const ALL_PRODUCTS = ([
     {
         name: 'Rackera 2 medios de 8" Jahro 2 tweeter Blauline',
         category: CATEGORY_NAMES.RACKERAS,
-        brand: BRAND_NAMES.JAHRO,
+        brand: null,
         image: rackera_2_medios_de_8_jahro_2_tweeter_piezo,
         description: '2 medios de 8" Jahro 2 tweeter Blauline piezo 150W MAX',
         badge: null,
@@ -898,7 +898,7 @@ export const ALL_PRODUCTS = ([
     {
         name: 'Rackera 2 drivers Jahro N25 y 2 super tweeter Bomber Detoner',
         category: CATEGORY_NAMES.RACKERAS,
-        brand: BRAND_NAMES.BOMBER,
+        brand: null,
         image: rackera_2_driver_2_supertweeter_piezo_bomber,
         description: '2 drivers Jahro N25 30W RMS y 2 super tweeter Bomber Detoner 150W Piezo',
         badge: BADGE_NAMES.OUT_OF_STOCK,
