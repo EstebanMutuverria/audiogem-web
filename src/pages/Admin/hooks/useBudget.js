@@ -1,20 +1,35 @@
 /**
  * useBudget.js
  * Hook local de estado para construir presupuestos de administración.
- * Independiente del carrito de clientes: no persiste y no acopla
- * la lógica de cotizaciones con el cart del usuario.
+ * Independiente del carrito de clientes: el borrador completo (line items y
+ * metadatos del formulario) se persiste en localStorage para sobrevivir a
+ * una recarga de página.
  * Sigue el patrón de useCombo: items del catálogo y items manuales con uid.
  */
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
+import { usePersistentState } from '../../../hooks/usePersistentState';
 import { parsePrice } from '../../../utils/price';
 
+const DRAFT_KEY = 'audiogem_budget_draft';
+
+// Borrador vacío: line items más los metadatos del formulario.
+const EMPTY_DRAFT = {
+    lineItems: [],
+    date: '',
+    clientName: '',
+    vehicle: '',
+    validity: '',
+};
+
 /**
- * Gestiona los line items de un presupuesto junto con sus totales derivados.
- * @returns {{ lineItems: Array, budgetTotal: number, totalBasePrice: number, profit: number, addItem: Function, addManualItem: Function, updateQuantity: Function, removeItem: Function, clearBudget: Function, isEmpty: boolean }}
+ * Gestiona el borrador de un presupuesto (line items y metadatos) junto con
+ * sus totales derivados, persistiéndolo en localStorage.
+ * @returns {{ lineItems: Array, date: string, clientName: string, vehicle: string, validity: string, budgetTotal: number, totalBasePrice: number, profit: number, addItem: Function, addManualItem: Function, updateQuantity: Function, removeItem: Function, clearBudget: Function, setDate: Function, setClientName: Function, setVehicle: Function, setValidity: Function, isEmpty: boolean }}
  */
 export const useBudget = () => {
-    const [lineItems, setLineItems] = useState([]);
+    const [draft, setDraft] = usePersistentState(DRAFT_KEY, EMPTY_DRAFT);
+    const { lineItems, date, clientName, vehicle, validity } = draft;
 
     /**
      * Agrega un producto del catálogo. Si ya existe, incrementa su cantidad;
@@ -23,20 +38,22 @@ export const useBudget = () => {
     const addItem = useCallback((product) => {
         if (!product) return;
 
-        setLineItems((prevItems) => {
-            const existingIndex = prevItems.findIndex(
+        setDraft((prev) => {
+            const existingIndex = prev.lineItems.findIndex(
                 (item) => !item.manual && item.product.id === product.id
             );
-            if (existingIndex > -1) {
-                return prevItems.map((item, index) =>
-                    index === existingIndex
-                        ? { ...item, quantity: item.quantity + 1 }
-                        : item
-                );
-            }
-            return [...prevItems, { uid: product.id, product, quantity: 1 }];
+            const nextItems =
+                existingIndex > -1
+                    ? prev.lineItems.map((item, index) =>
+                          index === existingIndex
+                              ? { ...item, quantity: item.quantity + 1 }
+                              : item
+                      )
+                    : [...prev.lineItems, { uid: product.id, product, quantity: 1 }];
+
+            return { ...prev, lineItems: nextItems };
         });
-    }, []);
+    }, [setDraft]);
 
     /**
      * Agrega un producto cargado a mano. Siempre crea una fila nueva
@@ -48,25 +65,31 @@ export const useBudget = () => {
     const addManualItem = useCallback((name, priceStr) => {
         if (!name || !name.trim()) return;
 
-        setLineItems((prevItems) => [
-            ...prevItems,
-            {
-                uid: crypto.randomUUID(),
-                manual: true,
-                name: name.trim(),
-                price: priceStr.trim(),
-                quantity: 1,
-            },
-        ]);
-    }, []);
+        setDraft((prev) => ({
+            ...prev,
+            lineItems: [
+                ...prev.lineItems,
+                {
+                    uid: crypto.randomUUID(),
+                    manual: true,
+                    name: name.trim(),
+                    price: priceStr.trim(),
+                    quantity: 1,
+                },
+            ],
+        }));
+    }, [setDraft]);
 
     /**
      * Elimina un item del presupuesto por su uid.
      * @param {string|number} uid - Clave estable del item (product.id o UUID).
      */
     const removeItem = useCallback((uid) => {
-        setLineItems((prevItems) => prevItems.filter((item) => item.uid !== uid));
-    }, []);
+        setDraft((prev) => ({
+            ...prev,
+            lineItems: prev.lineItems.filter((item) => item.uid !== uid),
+        }));
+    }, [setDraft]);
 
     /**
      * Actualiza la cantidad de un item. Si la cantidad es menor o igual a 0,
@@ -81,21 +104,39 @@ export const useBudget = () => {
                 return;
             }
 
-            setLineItems((prevItems) =>
-                prevItems.map((item) =>
+            setDraft((prev) => ({
+                ...prev,
+                lineItems: prev.lineItems.map((item) =>
                     item.uid === uid ? { ...item, quantity } : item
-                )
-            );
+                ),
+            }));
         },
-        [removeItem]
+        [removeItem, setDraft]
     );
 
     /**
-     * Vacía el presupuesto por completo.
+     * Vacía el presupuesto por completo (items y metadatos).
      */
     const clearBudget = useCallback(() => {
-        setLineItems([]);
-    }, []);
+        setDraft({ ...EMPTY_DRAFT, lineItems: [] });
+    }, [setDraft]);
+
+    // Setters de metadatos del formulario.
+    const setDate = useCallback((value) => {
+        setDraft((prev) => ({ ...prev, date: value }));
+    }, [setDraft]);
+
+    const setClientName = useCallback((value) => {
+        setDraft((prev) => ({ ...prev, clientName: value }));
+    }, [setDraft]);
+
+    const setVehicle = useCallback((value) => {
+        setDraft((prev) => ({ ...prev, vehicle: value }));
+    }, [setDraft]);
+
+    const setValidity = useCallback((value) => {
+        setDraft((prev) => ({ ...prev, validity: value }));
+    }, [setDraft]);
 
     // Total de venta: precio del catálogo o precio manual, por cantidad.
     const budgetTotal = useMemo(() => {
@@ -122,6 +163,10 @@ export const useBudget = () => {
 
     return {
         lineItems,
+        date,
+        clientName,
+        vehicle,
+        validity,
         budgetTotal,
         totalBasePrice,
         profit,
@@ -130,6 +175,10 @@ export const useBudget = () => {
         updateQuantity,
         removeItem,
         clearBudget,
+        setDate,
+        setClientName,
+        setVehicle,
+        setValidity,
         isEmpty,
     };
 };

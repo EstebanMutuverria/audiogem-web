@@ -4,19 +4,29 @@
  * Sigue el patrón de useCombo/useBudget pero enfocado en costos: cada item
  * guarda su costo unitario (unitCost) y puede venir del catálogo
  * (manual: false) o cargarse a mano (manual: true, con uid propio).
+ * El borrador se persiste en localStorage para sobrevivir a una recarga.
  */
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
+import { usePersistentState } from '../../../hooks/usePersistentState';
 import { parsePrice } from '../../../utils/price';
 
+const DRAFT_KEY = 'audiogem_order_draft';
+
+// Borrador vacío: items más el proveedor del formulario.
+const EMPTY_DRAFT = {
+    orderItems: [],
+    supplierName: '',
+};
+
 /**
- * Gestiona los line items de un pedido junto con el proveedor, el total de
- * costo derivado y el flag de vacío.
+ * Gestiona el borrador de un pedido (line items y proveedor) junto con el
+ * total de costo derivado y el flag de vacío, persistiéndolo en localStorage.
  * @returns {Object} Estado del pedido y acciones para modificarlo.
  */
 export const useOrder = () => {
-    const [orderItems, setOrderItems] = useState([]);
-    const [supplierName, setSupplierName] = useState('');
+    const [draft, setDraft] = usePersistentState(DRAFT_KEY, EMPTY_DRAFT);
+    const { orderItems, supplierName } = draft;
 
     /**
      * Agrega un producto del catálogo al pedido. Si ya existe un item con ese
@@ -27,31 +37,33 @@ export const useOrder = () => {
     const addCatalogItem = useCallback((product) => {
         if (!product) return;
 
-        setOrderItems((prevItems) => {
-            const existingIndex = prevItems.findIndex(
+        setDraft((prev) => {
+            const existingIndex = prev.orderItems.findIndex(
                 (item) => item.productId === product.id
             );
-            if (existingIndex > -1) {
-                return prevItems.map((item, index) =>
-                    index === existingIndex
-                        ? { ...item, quantity: item.quantity + 1 }
-                        : item
-                );
-            }
-            return [
-                ...prevItems,
-                {
-                    uid: product.id,
-                    productId: product.id,
-                    name: product.name,
-                    image: product.image ?? null,
-                    unitCost: parsePrice(product.base_price),
-                    quantity: 1,
-                    manual: false,
-                },
-            ];
+            const nextItems =
+                existingIndex > -1
+                    ? prev.orderItems.map((item, index) =>
+                          index === existingIndex
+                              ? { ...item, quantity: item.quantity + 1 }
+                              : item
+                      )
+                    : [
+                          ...prev.orderItems,
+                          {
+                              uid: product.id,
+                              productId: product.id,
+                              name: product.name,
+                              image: product.image ?? null,
+                              unitCost: parsePrice(product.base_price),
+                              quantity: 1,
+                              manual: false,
+                          },
+                      ];
+
+            return { ...prev, orderItems: nextItems };
         });
-    }, []);
+    }, [setDraft]);
 
     /**
      * Agrega un producto cargado a mano. Siempre crea una fila nueva
@@ -62,27 +74,33 @@ export const useOrder = () => {
     const addManualItem = useCallback((name, priceStr) => {
         if (!name || !name.trim()) return;
 
-        setOrderItems((prevItems) => [
-            ...prevItems,
-            {
-                uid: crypto.randomUUID(),
-                productId: null,
-                name: name.trim(),
-                image: null,
-                unitCost: parsePrice(priceStr),
-                quantity: 1,
-                manual: true,
-            },
-        ]);
-    }, []);
+        setDraft((prev) => ({
+            ...prev,
+            orderItems: [
+                ...prev.orderItems,
+                {
+                    uid: crypto.randomUUID(),
+                    productId: null,
+                    name: name.trim(),
+                    image: null,
+                    unitCost: parsePrice(priceStr),
+                    quantity: 1,
+                    manual: true,
+                },
+            ],
+        }));
+    }, [setDraft]);
 
     /**
      * Elimina un item del pedido por su uid.
      * @param {string|number} uid - Clave estable del item.
      */
     const removeItem = useCallback((uid) => {
-        setOrderItems((prevItems) => prevItems.filter((item) => item.uid !== uid));
-    }, []);
+        setDraft((prev) => ({
+            ...prev,
+            orderItems: prev.orderItems.filter((item) => item.uid !== uid),
+        }));
+    }, [setDraft]);
 
     /**
      * Actualiza la cantidad de un item. Si la cantidad es <= 0, elimina el item.
@@ -96,22 +114,30 @@ export const useOrder = () => {
                 return;
             }
 
-            setOrderItems((prevItems) =>
-                prevItems.map((item) =>
+            setDraft((prev) => ({
+                ...prev,
+                orderItems: prev.orderItems.map((item) =>
                     item.uid === uid ? { ...item, quantity } : item
-                )
-            );
+                ),
+            }));
         },
-        [removeItem]
+        [removeItem, setDraft]
     );
 
     /**
      * Vacía el pedido por completo (items y proveedor).
      */
     const clearOrder = useCallback(() => {
-        setOrderItems([]);
-        setSupplierName('');
-    }, []);
+        setDraft({ ...EMPTY_DRAFT, orderItems: [] });
+    }, [setDraft]);
+
+    /**
+     * Actualiza el nombre del proveedor.
+     * @param {string} value - Nombre del proveedor.
+     */
+    const setSupplierName = useCallback((value) => {
+        setDraft((prev) => ({ ...prev, supplierName: value }));
+    }, [setDraft]);
 
     // Total de costo: suma de unitCost * quantity por item.
     const totalBaseCost = useMemo(() => {

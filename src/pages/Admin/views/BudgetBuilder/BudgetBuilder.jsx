@@ -20,6 +20,10 @@ import './BudgetBuilder.css';
 const BudgetBuilder = () => {
     const {
         lineItems,
+        date,
+        clientName,
+        vehicle,
+        validity,
         budgetTotal,
         totalBasePrice,
         profit,
@@ -28,22 +32,18 @@ const BudgetBuilder = () => {
         updateQuantity,
         removeItem,
         clearBudget,
+        setDate,
+        setClientName,
+        setVehicle,
+        setValidity,
         isEmpty,
     } = useBudget();
 
-    const [date, setDate] = useState('');
-    const [clientName, setClientName] = useState('');
-    const [vehicle, setVehicle] = useState('');
-    const [validity, setValidity] = useState('');
     const [formError, setFormError] = useState('');
     const [manualFormKey, setManualFormKey] = useState(0);
 
     const handleClear = () => {
         clearBudget();
-        setDate('');
-        setClientName('');
-        setVehicle('');
-        setValidity('');
         setFormError('');
         setManualFormKey((key) => key + 1);
     };
@@ -103,7 +103,7 @@ const BudgetBuilder = () => {
                     type="button"
                     className="budget-builder__clear"
                     onClick={handleClear}
-                    disabled={isEmpty}
+                    disabled={isEmpty && !date && !clientName && !vehicle && !validity}
                     title="Vaciar presupuesto y formulario"
                 >
                     Nuevo presupuesto

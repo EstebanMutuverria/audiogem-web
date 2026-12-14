@@ -97,7 +97,7 @@ const OrderBuilder = () => {
                 <button
                     type="button"
                     onClick={handleClear}
-                    disabled={isEmpty}
+                    disabled={isEmpty && !supplierName}
                     className="order-builder__button-nuevo"
                 >
                     Nuevo pedido

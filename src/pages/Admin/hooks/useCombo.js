@@ -4,19 +4,30 @@
  * Sigue el patrón de useBudget pero agrega campos de nombre, descuento
  * ingresado a mano, y derivaciones de dual pricing (venta + base).
  * El precio final del combo se calcula como: venta total - descuento.
+ * El borrador se persiste en localStorage para sobrevivir a una recarga.
  */
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
+import { usePersistentState } from '../../../hooks/usePersistentState';
 import { parsePrice } from '../../../utils/price';
 
+const DRAFT_KEY = 'audiogem_combo_draft';
+
+// Borrador vacío: items más los campos del formulario de combo.
+const EMPTY_DRAFT = {
+    comboItems: [],
+    comboName: '',
+    discount: '',
+};
+
 /**
- * Gestiona los line items de un combo junto con precios derivados y validación.
+ * Gestiona el borrador de un combo (line items, nombre y descuento) junto con
+ * precios derivados y validación, persistiéndolo en localStorage.
  * @returns {Object} Estado del combo y acciones para modificarlo.
  */
 export const useCombo = () => {
-    const [comboItems, setComboItems] = useState([]);
-    const [comboName, setComboName] = useState('');
-    const [discount, setDiscount] = useState('');
+    const [draft, setDraft] = usePersistentState(DRAFT_KEY, EMPTY_DRAFT);
+    const { comboItems, comboName, discount } = draft;
 
     /**
      * Agrega un producto al combo. Si ya existe, incrementa su cantidad.
@@ -25,20 +36,22 @@ export const useCombo = () => {
     const addItem = useCallback((product) => {
         if (!product) return;
 
-        setComboItems((prevItems) => {
-            const existingIndex = prevItems.findIndex(
+        setDraft((prev) => {
+            const existingIndex = prev.comboItems.findIndex(
                 (item) => !item.manual && item.product.id === product.id
             );
-            if (existingIndex > -1) {
-                return prevItems.map((item, index) =>
-                    index === existingIndex
-                        ? { ...item, quantity: item.quantity + 1 }
-                        : item
-                );
-            }
-            return [...prevItems, { product, quantity: 1, uid: product.id }];
+            const nextItems =
+                existingIndex > -1
+                    ? prev.comboItems.map((item, index) =>
+                          index === existingIndex
+                              ? { ...item, quantity: item.quantity + 1 }
+                              : item
+                      )
+                    : [...prev.comboItems, { product, quantity: 1, uid: product.id }];
+
+            return { ...prev, comboItems: nextItems };
         });
-    }, []);
+    }, [setDraft]);
 
     /**
      * Agrega un producto cargado a mano. Siempre crea una fila nueva
@@ -50,31 +63,35 @@ export const useCombo = () => {
     const addManualItem = useCallback((name, priceStr) => {
         if (!name || !name.trim()) return;
 
-        setComboItems((prevItems) => [
-            ...prevItems,
-            {
-                uid: crypto.randomUUID(),
-                manual: true,
-                name: name.trim(),
-                price: priceStr.trim(),
-                quantity: 1,
-            },
-        ]);
-    }, []);
+        setDraft((prev) => ({
+            ...prev,
+            comboItems: [
+                ...prev.comboItems,
+                {
+                    uid: crypto.randomUUID(),
+                    manual: true,
+                    name: name.trim(),
+                    price: priceStr.trim(),
+                    quantity: 1,
+                },
+            ],
+        }));
+    }, [setDraft]);
 
     /**
      * Elimina un item del combo por su uid.
      * @param {string|number} uid - Clave estable del item (product.id o UUID).
      */
     const removeItem = useCallback((uid) => {
-        setComboItems((prevItems) =>
-            prevItems.filter((item) => item.uid !== uid)
-        );
-    }, []);
+        setDraft((prev) => ({
+            ...prev,
+            comboItems: prev.comboItems.filter((item) => item.uid !== uid),
+        }));
+    }, [setDraft]);
 
     /**
      * Actualiza la cantidad de un item. Si la cantidad es <= 0, elimina el item.
-     * @param {string|number} uid - Clave estable del item (product.id o UUID).
+     * @param {string|number} uid - Clave estable del item.
      * @param {number} quantity - Nueva cantidad.
      */
     const updateQuantity = useCallback(
@@ -84,23 +101,31 @@ export const useCombo = () => {
                 return;
             }
 
-            setComboItems((prevItems) =>
-                prevItems.map((item) =>
+            setDraft((prev) => ({
+                ...prev,
+                comboItems: prev.comboItems.map((item) =>
                     item.uid === uid ? { ...item, quantity } : item
-                )
-            );
+                ),
+            }));
         },
-        [removeItem]
+        [removeItem, setDraft]
     );
 
     /**
-     * Vacía el combo por completo.
+     * Vacía el combo por completo (items, nombre y descuento).
      */
     const clearCombo = useCallback(() => {
-        setComboItems([]);
-        setComboName('');
-        setDiscount('');
-    }, []);
+        setDraft({ ...EMPTY_DRAFT, comboItems: [] });
+    }, [setDraft]);
+
+    // Setters de los campos del formulario.
+    const setComboName = useCallback((value) => {
+        setDraft((prev) => ({ ...prev, comboName: value }));
+    }, [setDraft]);
+
+    const setDiscount = useCallback((value) => {
+        setDraft((prev) => ({ ...prev, discount: value }));
+    }, [setDraft]);
 
     // Total de venta: parsePrice(product.price) * quantity por item.
     // Los items manuales suman su precio cargado a mano; su base es $0.

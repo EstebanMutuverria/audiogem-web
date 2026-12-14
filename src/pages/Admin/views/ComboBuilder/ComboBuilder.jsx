@@ -106,7 +106,7 @@ const ComboBuilder = () => {
                         para guardarlo.
                     </p>
                 </div>
-                <button onClick={handleClear} disabled={isEmpty} className="combo-builder__button-nuevo">
+                <button onClick={handleClear} disabled={isEmpty && !comboName && !discount} className="combo-builder__button-nuevo">
                     Nuevo combo
                 </button>
             </header>
