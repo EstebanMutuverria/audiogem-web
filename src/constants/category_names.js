@@ -8,6 +8,7 @@ const CATEGORY_NAMES = {
     DRIVERS: 'drivers',
     MEDIOS: 'medios',
     TWEETERS: 'tweeters',
+    COMBOS: 'combos',
     CAJONES: 'cajones',
 };
 

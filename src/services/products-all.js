@@ -122,7 +122,7 @@ import tweeter_pervoi_300w_ctc_14g from '../assets/products_section_pictures/twe
 import tweeter_pervoi_bala_ctc_18ag from '../assets/products_section_pictures/tweeter-pervoi-bala-ctc-18ag.jpeg'
 import tweeter_pervoi_ctc_584g from '../assets/products_section_pictures/tweeter-pervoi-ctc-584g.jpeg'
 import subwoofer_pervoi_12_pulgadas_ctc_s1261 from '../assets/products_section_pictures/subwoofer-pervoi-12-pulgadas-ctc-s1261.jpeg'
-import subwoofer_bicho_12_pulgadas_400 from '../assets/products_section_pictures/subwoofer-bicho-12-pulgadas-400.jpeg'
+import subwoofer_bicho_12_pulgadas from '../assets/products_section_pictures/subwoofer-bicho-12-pulgadas-400.jpeg'
 import medios_de_6_pulgadas_y_media_pervoi_ctc_1681 from '../assets/products_section_pictures/medios-de-6.5-pervoi-ctc-1681.jpeg'
 import driver_blauline_bd_100 from '../assets/products_section_pictures/driver-blauline-bd-100.jpeg'
 import pote_pervoi_60x2_ctc_3650 from '../assets/products_section_pictures/pote-pervoi-60x2-ctc-3650.jpeg'
@@ -188,9 +188,109 @@ import rackera_curva_2_medios_6x9_2_drivers_2_tweeters from '../assets/products_
 import driver_blauline_bd_200 from '../assets/products_section_pictures/driver-blauline-bd-200.jpeg'
 import rackera_2_medios_de_8_jahro_2_drivers_2_supertweeters from '../assets/products_section_pictures/rackera-2-medios-de-8-jahro-2-drivers-2-supertrweeters.jpeg'
 import rackera_2_medios_infinity_in836_2_drivers_250_2_supertweeters from '../assets/products_section_pictures/rackera-2-medios-infinity-in836-2-drivers-250-2-supertweeters.jpeg'
+import medio_de_6_arwen from '../assets/products_section_pictures/medio-de-6-arwen.jpeg'
+import subwoofer_bicho_15 from '../assets/products_section_pictures/subwoofer-bicho-15.jpeg'
+import subwoofer_bomber_one_10_pulgadas from '../assets/products_section_pictures/subwoofer-bomber-one-10-pulgadas.jpeg'
+import cajon_trio_bomber_carbon_driver_supertweeter from '../assets/products_section_pictures/cajon-trio-bomber-carbon-driver-supertweeter.jpeg'
 
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Combo cajon trio - Subwoofer Bomber Carbon de 12" 250W + Driver BD-200 Blauline 75W RMS + Super Tweeter Spyder 100W RMS',
+        category: CATEGORY_NAMES.COMBOS,
+        brand: null,
+        image: cajon_trio_bomber_carbon_driver_supertweeter,
+        description: 'Cajon trio - Subwoofer Bomber Carbon de 12" 250W + Driver BD-200 Blauline 75W RMS + Super Tweeter Spyder 100W RMS',
+        badge: BADGE_NAMES.NEW,
+        price: '$260.000',
+        base_price: '$180.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Subwoofer Bicho PaoPao de 12" 600W doble bobina',
+        category: CATEGORY_NAMES.SUBWOOFERS,
+        brand: BRAND_NAMES.BOMBER,
+        image: subwoofer_bicho_12_pulgadas,
+        description: 'Subwoofer 12" 600w Rms Bicho Papao Bomber Doble Bobina 4 Ohms',
+        badge: BADGE_NAMES.NEW,
+        price: '$192.000',
+        base_price: '$137.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Subwoofer Bomber One de 10" 200W',
+        category: CATEGORY_NAMES.SUBWOOFERS,
+        brand: BRAND_NAMES.BOMBER,
+        image: subwoofer_bomber_one_10_pulgadas,
+        description: 'Subwoofer Bomber One de 10" 200W RMS bobina simple',
+        badge: BADGE_NAMES.NEW,
+        price: '$103.000',
+        base_price: '$73.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Subwoofer Bicho PaoPao de 15" 400W doble bobina',
+        category: CATEGORY_NAMES.SUBWOOFERS,
+        brand: BRAND_NAMES.BOMBER,
+        image: subwoofer_bicho_15,
+        description: 'Subwoofer 15" 400w RMS Bicho Papao Bomber Doble Bobina 4 Ohms',
+        badge: BADGE_NAMES.NEW,
+        price: '$168.000',
+        base_price: '$120.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Subwoofer Bicho PaoPao de 15" 600W doble bobina',
+        category: CATEGORY_NAMES.SUBWOOFERS,
+        brand: BRAND_NAMES.BOMBER,
+        image: subwoofer_bicho_15,
+        description: 'Subwoofer 15 600w RMS Bicho Papao Bomber Doble Bobina 4 Ohms',
+        badge: BADGE_NAMES.NEW,
+        price: '$220.000',
+        base_price: '$158.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Medio de 6" Arwen',
+        category: CATEGORY_NAMES.MEDIOS,
+        brand: BRAND_NAMES.ARWEN,
+        image: medio_de_6_arwen,
+        description: 'Medio de 6" Arwen 100W MAX - 50W RMS',
+        badge: BADGE_NAMES.NEW,
+        price: '$27.000',
+        base_price: '$13.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Rackera curva 2 medios de 8" Infinity Tech IN-836, 2 Drivers Bomber DB-200 X y 2 Super Tweeters Bomber STB350 + Capacitores',
         category: CATEGORY_NAMES.RACKERAS,
@@ -562,7 +662,7 @@ export const ALL_PRODUCTS = ([
     {
         name: 'Parlantes Alpine de 6.5" 150W MAX (el par)',
         category: CATEGORY_NAMES.PARLANTES,
-        brand: null,
+        brand: BRAND_NAMES.ALPINE,
         image: parlantes_de_6_alpine,
         description: 'Parlantes Alpine de 6.5" 150W MAX - 50W RMS',
         badge: BADGE_NAMES.NEW,
@@ -3103,14 +3203,14 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Subwoofer Bomber Bicho Paopao 12 pulgadas',
+        name: 'Subwoofer Bomber Bicho Paopao 12 pulgadas 400W',
         category: CATEGORY_NAMES.SUBWOOFERS,
         brand: BRAND_NAMES.BOMBER,
-        image: subwoofer_bicho_12_pulgadas_400,
-        description: 'Subwoofer Bomber Bicho Paopao 12 pulgadas 400W RMS',
+        image: subwoofer_bicho_12_pulgadas,
+        description: 'Subwoofer 12" 400w RMS Bicho Papao Bomber Doble Bobina 4 Ohms',
         badge: null,
-        price: '$130.000',
-        base_price: '$102.500',
+        price: '$145.000',
+        base_price: '$104.000',
         state: true,
         weight: null,
         height: null,

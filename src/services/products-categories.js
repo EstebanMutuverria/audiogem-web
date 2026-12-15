@@ -73,6 +73,13 @@ export const CATEGORIES = [
         color: '#f72585',
     },
     {
+        id: CATEGORY_NAMES.COMBOS,
+        label: 'Combos',
+        description: 'Combos armados para una alta calidad de sonido dentro del vehiculo',
+        icon: icon_categories,
+        color: '#2601caff'
+    },
+    {
         id: CATEGORY_NAMES.CAJONES,
         label: 'Cajones',
         description: 'Cajones y recintos para subwoofers y parlantes.',
