@@ -221,6 +221,8 @@ const ProductsPage = () => {
                     value={effectiveCategory}
                     onChange={handleCategoryChange}
                     options={categoryOptions}
+                    searchable
+                    searchPlaceholder="Buscar categoría..."
                 />
                 <FilterSelect
                     id="brand-filter"
@@ -228,6 +230,8 @@ const ProductsPage = () => {
                     value={activeBrand}
                     onChange={handleBrandChange}
                     options={brandOptions}
+                    searchable
+                    searchPlaceholder="Buscar marca..."
                 />
             </div>
 
