@@ -21,7 +21,19 @@ export const BRANDS = [
     { id: 13, name: BRAND_NAMES.TRITON, logo: null },
     { id: 14, name: BRAND_NAMES.SVART, logo: null },
     { id: 15, name: BRAND_NAMES.MTX, logo: null },
-    {
-        id: 16, name: BRAND_NAMES.SPYDER, logo: null
-    }
+    { id: 16, name: BRAND_NAMES.SPYDER, logo: null },
+    { id: 17, name: BRAND_NAMES.OREGON, logo: null },
+    { id: 18, name: BRAND_NAMES.ALPINE, logo: null },
+    { id: 19, name: BRAND_NAMES.ARWEN, logo: null },
+    { id: 20, name: BRAND_NAMES.FIAMON, logo: null },
+    { id: 21, name: BRAND_NAMES.MAVERICK, logo: null },
+    { id: 22, name: BRAND_NAMES.MERCURY, logo: null },
+    { id: 23, name: BRAND_NAMES.MINGYUAN, logo: null },
+    { id: 24, name: BRAND_NAMES.PERVOI, logo: null },
+    { id: 25, name: BRAND_NAMES.PIPEMANS, logo: null },
+    { id: 26, name: BRAND_NAMES.SONY, logo: null },
+    { id: 27, name: BRAND_NAMES.DS18, logo: null },
+    { id: 28, name: BRAND_NAMES.AUDIOPIPE, logo: null },
+    { id: 29, name: BRAND_NAMES.WILD_SOUND, logo: null },
+    { id: 30, name: BRAND_NAMES.NAKAMICHI, logo: null }
 ];

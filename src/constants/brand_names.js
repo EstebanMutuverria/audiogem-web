@@ -27,7 +27,8 @@ const BRAND_NAMES = {
     ALPINE: 'Alpine',
     MERCURY: 'Mercury',
     PIPEMANS: 'Pipemans',
-    FIAMON: 'Fiamon'
+    FIAMON: 'Fiamon',
+    OREGON: 'Oregon'
 };
 
 export default BRAND_NAMES;

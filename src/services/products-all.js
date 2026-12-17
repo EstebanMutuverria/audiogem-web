@@ -192,9 +192,42 @@ import medio_de_6_arwen from '../assets/products_section_pictures/medio-de-6-arw
 import subwoofer_bicho_15 from '../assets/products_section_pictures/subwoofer-bicho-15.jpeg'
 import subwoofer_bomber_one_10_pulgadas from '../assets/products_section_pictures/subwoofer-bomber-one-10-pulgadas.jpeg'
 import cajon_trio_bomber_carbon_driver_supertweeter from '../assets/products_section_pictures/cajon-trio-bomber-carbon-driver-supertweeter.jpeg'
-
+import parlantes_oregon_5_pulgadas from '../assets/products_section_pictures/parlantes-oregon-5-pulgadas.jpeg'
+import parlantes_oregon_6_pulgadas from '../assets/products_section_pictures/parlantes-oregon-6-pulgadas.jpeg'
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Parlantes Oregon de 6" 350W MAX OR-65X (el par)',
+        category: CATEGORY_NAMES.PARLANTES,
+        brand: BRAND_NAMES.OREGON,
+        image: parlantes_oregon_6_pulgadas,
+        description: 'Parlantes Oregon de 6" 350W MAX 4 vias',
+        badge: BADGE_NAMES.NEW,
+        price: '$49.000',
+        base_price: '$31.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Parlantes Oregon de 5" 300W MAX OR-625X (el par)',
+        category: CATEGORY_NAMES.PARLANTES,
+        brand: BRAND_NAMES.OREGON,
+        image: parlantes_oregon_5_pulgadas,
+        description: 'Parlantes Oregon de 5" 300W MAX 4 vias',
+        badge: BADGE_NAMES.NEW,
+        price: '$40.000',
+        base_price: '$21.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Combo cajon trio - Subwoofer Bomber Carbon de 12" 250W + Driver BD-200 Blauline 75W RMS + Super Tweeter Spyder 100W RMS',
         category: CATEGORY_NAMES.COMBOS,
