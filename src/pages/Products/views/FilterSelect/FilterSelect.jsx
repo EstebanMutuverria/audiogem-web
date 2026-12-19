@@ -58,13 +58,6 @@ const FilterSelect = ({
         setActiveIndex(0);
     };
 
-    // Autofocus del input al abrir: se puede tipear sin un click extra.
-    useEffect(() => {
-        if (isOpen && searchable) {
-            searchRef.current?.focus();
-        }
-    }, [isOpen, searchable]);
-
     // Mantiene visible la opción activa mientras se navega con flechas.
     useEffect(() => {
         if (!isOpen) return;
