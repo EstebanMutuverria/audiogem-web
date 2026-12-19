@@ -15,7 +15,7 @@ import estereo_infinity_tech from '../assets/products_section_pictures/estereo-i
 import rackera_2medios_2super from '../assets/products_section_pictures/rackera-2medios-2supertweeter.jpeg';
 import rackera_4drivers5041 from '../assets/products_section_pictures/rackera-4drivers5041.jpeg';
 import rackera_curva_completa_estereo from '../assets/products_section_pictures/rackera-curva-completa-estereo.jpeg';
-import kit_instalacion_infinity_tech from '../assets/products_section_pictures/kit-de-cables-infinity-4g.jpeg';
+import kit_instalacion_infinity_tech from '../assets/products_section_pictures/kit-de-cables-infinity-8g.jpeg';
 import rackera_2y2_chica from '../assets/products_section_pictures/rackera-2y2-chica.jpeg';
 import rackera_2driver_26x9pioneer from '../assets/products_section_pictures/rackera-2driver-26x9pioneer.jpeg';
 import rackera_2parlantes_2tweeter_jahro from '../assets/products_section_pictures/rackera-2parlantes-2tweeter-jahro.jpeg';
@@ -194,8 +194,94 @@ import subwoofer_bomber_one_10_pulgadas from '../assets/products_section_picture
 import cajon_trio_bomber_carbon_driver_supertweeter from '../assets/products_section_pictures/cajon-trio-bomber-carbon-driver-supertweeter.jpeg'
 import parlantes_oregon_5_pulgadas from '../assets/products_section_pictures/parlantes-oregon-5-pulgadas.jpeg'
 import parlantes_oregon_6_pulgadas from '../assets/products_section_pictures/parlantes-oregon-6-pulgadas.jpeg'
+import cable_rca_audiopipe_azul from '../assets/products_section_pictures/cable-rca-audiopipe-azul.jpeg'
+import kit_de_cables_infinity_4g from '../assets/products_section_pictures/kit-de-cables-infinity-4g.jpeg'
+import medio_de_8_audiopipe_bala_apmb_818pm from '../assets/products_section_pictures/medio-de-8-audiopipe-bala-apmb-818pm.jpeg'
+import parlantes_oregon_6x9 from '../assets/products_section_pictures/parlantes-oregon-6x9.jpeg'
+import pote_taramps_2x45_tl500 from '../assets/products_section_pictures/pote-taramps-2x45-tl500.jpeg'
+
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Potencia Taramps 2.45W RMS TL-500',
+        category: CATEGORY_NAMES.POTENCIAS,
+        brand: BRAND_NAMES.TARAMPS,
+        image: pote_taramps_2x45_tl500,
+        description: 'Potencia Taramps 2.45W RMS TL-500 super compacta',
+        badge: null,
+        price: '$75.000',
+        base_price: '$45.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Parlantes Oregon OR-6x9 1000W MAX',
+        category: CATEGORY_NAMES.PARLANTES,
+        brand: BRAND_NAMES.OREGON,
+        image: parlantes_oregon_6x9,
+        description: 'Parlantes Oregon 6x9 1000W MAX 5 vias',
+        badge: null,
+        price: '$57.000',
+        base_price: '$37.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Medio de 8" Audiopipe APMB-818PM 300W MAX',
+        category: CATEGORY_NAMES.MEDIOS,
+        brand: BRAND_NAMES.AUDIOPIPE,
+        image: medio_de_8_audiopipe_bala_apmb_818pm,
+        description: 'Medio de 8" Audiopipe APMB-818PM 300W MAX - 150W RMS',
+        badge: null,
+        price: '$50.000',
+        base_price: '$37.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Kit de cables Infinity Tech de 4GA',
+        category: CATEGORY_NAMES.ACCESORIOS,
+        brand: BRAND_NAMES.INFINITY_TECH,
+        image: kit_de_cables_infinity_4g,
+        description: 'Kit de cables Infinity Tech de 4GA',
+        badge: BADGE_NAMES.NEW,
+        price: '$40.000',
+        base_price: '$25.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Cable RCA Audiopipe 6M BE',
+        category: CATEGORY_NAMES.ACCESORIOS,
+        brand: BRAND_NAMES.AUDIOPIPE,
+        image: cable_rca_audiopipe_azul,
+        description: 'Cable RCA Audiopipe 6M BE',
+        badge: BADGE_NAMES.NEW,
+        price: '$15.000',
+        base_price: '$9.500',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Parlantes Oregon de 6" 350W MAX OR-65X (el par)',
         category: CATEGORY_NAMES.PARLANTES,
@@ -213,7 +299,7 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Parlantes Oregon de 5" 300W MAX OR-625X (el par)',
+        name: 'Parlantes Oregon de 5" 300W MAX OR-525X (el par)',
         category: CATEGORY_NAMES.PARLANTES,
         brand: BRAND_NAMES.OREGON,
         image: parlantes_oregon_5_pulgadas,
@@ -1413,14 +1499,14 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Kit instalación Infinity Tech 8 GA',
+        name: 'Kit de cables Infinity Tech 8GA',
         category: CATEGORY_NAMES.ACCESORIOS,
         brand: BRAND_NAMES.INFINITY_TECH,
         image: kit_instalacion_infinity_tech,
         description: 'Kit de cableado completo calibre 8 GA. Incluye cable de poder, tierra, señal RCA y fusible.',
         badge: BADGE_NAMES.OUT_OF_STOCK,
-        price: '$25.000',
-        base_price: '$22.000',
+        price: '$37.000',
+        base_price: '$17.000',
         state: true,
         weight: null,
         height: null,
