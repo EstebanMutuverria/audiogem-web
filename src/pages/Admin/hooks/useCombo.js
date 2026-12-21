@@ -80,13 +80,18 @@ export const useCombo = () => {
 
     /**
      * Elimina un item del combo por su uid.
+     * Si el combo queda vacío, limpia también el descuento.
      * @param {string|number} uid - Clave estable del item (product.id o UUID).
      */
     const removeItem = useCallback((uid) => {
-        setDraft((prev) => ({
-            ...prev,
-            comboItems: prev.comboItems.filter((item) => item.uid !== uid),
-        }));
+        setDraft((prev) => {
+            const nextItems = prev.comboItems.filter((item) => item.uid !== uid);
+            return {
+                ...prev,
+                comboItems: nextItems,
+                discount: nextItems.length === 0 ? '' : prev.discount,
+            };
+        });
     }, [setDraft]);
 
     /**
