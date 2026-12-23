@@ -199,9 +199,42 @@ import kit_de_cables_infinity_4g from '../assets/products_section_pictures/kit-d
 import medio_de_8_audiopipe_bala_apmb_818pm from '../assets/products_section_pictures/medio-de-8-audiopipe-bala-apmb-818pm.jpeg'
 import parlantes_oregon_6x9 from '../assets/products_section_pictures/parlantes-oregon-6x9.jpeg'
 import pote_taramps_2x45_tl500 from '../assets/products_section_pictures/pote-taramps-2x45-tl500.jpeg'
-
+import medios_de_5_pervoi_ctc1381 from '../assets/products_section_pictures/medios-de-5-pervoi-ctc1381.jpeg'
+import medios_de_6_pervoi_ctc6562a from '../assets/products_section_pictures/medios-de-6-pervoi-ctc6562a.jpeg'
 
 export const ALL_PRODUCTS = ([
+    {
+        name: 'Medios Pervoi de 6.5" 650W MAX CTC-6562A (el par)',
+        category: CATEGORY_NAMES.MEDIOS,
+        brand: BRAND_NAMES.PERVOI,
+        image: medios_de_6_pervoi_ctc6562a,
+        description: 'Medios Pervoi 6.5" 650W MAX - 180W RMS CTC-6562A ',
+        badge: null,
+        price: '$60.000',
+        base_price: '$43.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Medios Pervoi de 5" 380W MAX CTC-1381',
+        category: CATEGORY_NAMES.MEDIOS,
+        brand: BRAND_NAMES.PERVOI,
+        image: medios_de_5_pervoi_ctc1381,
+        description: 'Medios Pervoi de 5" 380W MAX - 50W RMS CTC-1381 ',
+        badge: null,
+        price: '$32.600',
+        base_price: '$23.500',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
     {
         name: 'Potencia Taramps 2.45W RMS TL-500',
         category: CATEGORY_NAMES.POTENCIAS,
@@ -219,7 +252,7 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Parlantes Oregon OR-6x9 1000W MAX',
+        name: 'Parlantes Oregon OR-6x9 1000W MAX (el par)',
         category: CATEGORY_NAMES.PARLANTES,
         brand: BRAND_NAMES.OREGON,
         image: parlantes_oregon_6x9,
@@ -797,7 +830,7 @@ export const ALL_PRODUCTS = ([
     {
         name: 'Medios de 6.5" Infinity Tech 300W MAX (el par)',
         category: CATEGORY_NAMES.MEDIOS,
-        brand: null,
+        brand: BRAND_NAMES.INFINITY_TECH,
         image: medios_de_6_infinity_tech,
         description: 'Medios de 6.5" infinity Tech 300W MAX - 100W RMS',
         badge: BADGE_NAMES.NEW,
@@ -813,7 +846,7 @@ export const ALL_PRODUCTS = ([
     {
         name: 'Medio de 6" Blauline 150W MAX',
         category: CATEGORY_NAMES.MEDIOS,
-        brand: null,
+        brand: BRAND_NAMES.BLAULINE,
         image: medio_de_6_blauline,
         description: 'Medio/Woofer de 6" Blauline 150W MAX BW-615',
         badge: BADGE_NAMES.NEW,
@@ -829,7 +862,7 @@ export const ALL_PRODUCTS = ([
     {
         name: 'Medios Pervoi de 6.5" punta bala CTC-6564A (el par)',
         category: CATEGORY_NAMES.MEDIOS,
-        brand: null,
+        brand: BRAND_NAMES.PERVOI,
         image: medio_de_6_bala_pervoi_ctc6564a,
         description: 'Medios Pervoi de 6.5" punta bala 80W RMS CTC-6564A',
         badge: BADGE_NAMES.NEW,
