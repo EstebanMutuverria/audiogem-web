@@ -220,7 +220,7 @@ export const ALL_PRODUCTS = ([
         isFeatured: false
     },
     {
-        name: 'Medios Pervoi de 5" 380W MAX CTC-1381',
+        name: 'Medios Pervoi de 5" 380W MAX CTC-1381 (el par)',
         category: CATEGORY_NAMES.MEDIOS,
         brand: BRAND_NAMES.PERVOI,
         image: medios_de_5_pervoi_ctc1381,
