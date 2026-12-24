@@ -240,7 +240,7 @@ export const ALL_PRODUCTS = ([
         name: 'Potencia Taramps 2.45W RMS TL-500',
         category: CATEGORY_NAMES.POTENCIAS,
         brand: BRAND_NAMES.TARAMPS,
-        image: rackera_2_drivers_2_medios_pervoi_bala_de_5,
+        image: pote_taramps_2x45_tl500,
         description: 'Potencia Taramps 2.45W RMS TL-500 super compacta',
         badge: null,
         price: '$75.000',
