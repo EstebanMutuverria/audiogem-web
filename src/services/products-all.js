@@ -201,6 +201,7 @@ import parlantes_oregon_6x9 from '../assets/products_section_pictures/parlantes-
 import pote_taramps_2x45_tl500 from '../assets/products_section_pictures/pote-taramps-2x45-tl500.jpeg'
 import medios_de_5_pervoi_ctc1381 from '../assets/products_section_pictures/medios-de-5-pervoi-ctc1381.jpeg'
 import medios_de_6_pervoi_ctc6562a from '../assets/products_section_pictures/medios-de-6-pervoi-ctc6562a.jpeg'
+import rackera_2_drivers_2_medios_pervoi_bala_de_5 from '../assets/products_section_pictures/rackera-2-drivers-2-medios-pervoi-bala-de-5.jpeg'
 
 export const ALL_PRODUCTS = ([
     {
@@ -239,11 +240,27 @@ export const ALL_PRODUCTS = ([
         name: 'Potencia Taramps 2.45W RMS TL-500',
         category: CATEGORY_NAMES.POTENCIAS,
         brand: BRAND_NAMES.TARAMPS,
-        image: pote_taramps_2x45_tl500,
+        image: rackera_2_drivers_2_medios_pervoi_bala_de_5,
         description: 'Potencia Taramps 2.45W RMS TL-500 super compacta',
         badge: null,
         price: '$75.000',
         base_price: '$45.000',
+        state: true,
+        weight: null,
+        height: null,
+        width: null,
+        depth: null,
+        isFeatured: false
+    },
+    {
+        name: 'Rackera 2 drivers Jahro N25 y 2 medios Pervoi de 5" CTC-1381',
+        category: CATEGORY_NAMES.RACKERAS,
+        brand: null,
+        image: rackera_2_drivers_2_medios_pervoi_bala_de_5,
+        description: 'Rackera 2 drivers Jahro N25 de 30W RMS y 2 medios Pervoi de 5" CTC-1381 de 50W RMS',
+        badge: BADGE_NAMES.BUDGET_FRIENDLY,
+        price: '$102.600',
+        base_price: '$62.500',
         state: true,
         weight: null,
         height: null,
@@ -3434,23 +3451,6 @@ export const ALL_PRODUCTS = ([
         depth: null,
         isFeatured: false
     },
-
-    /*     {
-            name: '',
-            category:,
-            brand: ,
-            image: ,
-            description: ,
-            badge: ,
-            price: ,
-            base_price: ,
-            state: ,
-            weight: ,
-            height: ,
-            width: ,
-            depth: ,
-            isFeatured: 
-            }, */
 
     ...DRAWERS.map((drawer) => ({
         name: drawer.name,
